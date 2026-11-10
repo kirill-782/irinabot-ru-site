@@ -9,6 +9,7 @@ import { AdminListApplicationAdministratorService } from "./services/AdminListAp
 import { AdminListService } from "./services/AdminListService";
 import { BanlistService } from "./services/BanlistService";
 import { EntitlementService } from "./services/EntitlementService";
+import { GameService } from "./services/GameService";
 import { MapDownloaderService } from "./services/MapDownloaderService";
 import { MapService } from "./services/MapService";
 import { MapUploaderService } from "./services/MapUploaderService";
@@ -25,6 +26,7 @@ function AfterContextApp(props) {
     );
     const [banlistApi, setBanlistApi] = useState(new BanlistService(DEFAULT_CONFIG));
     const [entitlementApi, setEntitlementApi] = useState(new EntitlementService(DEFAULT_CONFIG));
+    const [gameApi, setGameApi] = useState(new GameService(DEFAULT_CONFIG));
     const [mapsApi, setMapsApi] = useState(new MapService(DEFAULT_CONFIG));
     const [mapDownloader] = useState(new MapDownloaderService());
     const [mapUploader] = useState(new MapUploaderService(new MapService(DEFAULT_CONFIG)));
@@ -43,6 +45,7 @@ function AfterContextApp(props) {
         setAdminListApplicationAdministratorService: setAdminListAppAdminApi,
         setBanlistService: setBanlistApi,
         setEntitlementService: setEntitlementApi,
+        setGameService: setGameApi,
         setMapService: setMapsApi,
         setRedeemService: setRedeemApi,
         setUpdaterService: setUpdaterApi,
@@ -66,6 +69,7 @@ function AfterContextApp(props) {
                 adminListAppAdminApi,
                 banlistApi,
                 entitlementApi,
+                gameApi,
                 mapDownloader,
                 mapsApi,
                 mapUploader,

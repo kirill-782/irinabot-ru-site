@@ -6,6 +6,7 @@ import { AdminListApplicationAdministratorService } from "../services/AdminListA
 import { AdminListService } from "../services/AdminListService";
 import { BanlistService } from "../services/BanlistService";
 import { EntitlementService } from "../services/EntitlementService";
+import { GameService } from "../services/GameService";
 import { MapService } from "../services/MapService";
 import { RedeemCodeService } from "../services/RedeemCodeService";
 import { UpdaterService } from "../services/UpdaterService";
@@ -19,6 +20,7 @@ export interface ApiAuthOptions {
     setAdminListApplicationAdministratorService: Dispatch<SetStateAction<AdminListApplicationAdministratorService>>;
     setBanlistService: Dispatch<SetStateAction<BanlistService>>;
     setEntitlementService: Dispatch<SetStateAction<EntitlementService>>;
+    setGameService: Dispatch<SetStateAction<GameService>>;
     setMapService: Dispatch<SetStateAction<MapService>>;
     setRedeemService: Dispatch<SetStateAction<RedeemCodeService>>;
     setUpdaterService: Dispatch<SetStateAction<UpdaterService>>;
@@ -32,6 +34,7 @@ export const useApiAuth = ({
     setAdminListApplicationAdministratorService,
     setBanlistService,
     setEntitlementService,
+    setGameService,
     setMapService,
     setRedeemService,
     setUpdaterService,
@@ -67,6 +70,7 @@ export const useApiAuth = ({
         setAdminListApplicationAdministratorService(new AdminListApplicationAdministratorService(newConfig));
         setBanlistService(new BanlistService(newConfig));
         setEntitlementService(new EntitlementService(newConfig));
+        setGameService(new GameService(newConfig));
         setMapService(new MapService(newConfig));
         setRedeemService(new RedeemCodeService(newConfig));
         setUpdaterService(new UpdaterService(newConfig));
@@ -79,6 +83,7 @@ export const useApiAuth = ({
         setAdminListService,
         setBanlistService,
         setEntitlementService,
+        setGameService,
         setMapService,
         setRedeemService,
         setUpdaterService,

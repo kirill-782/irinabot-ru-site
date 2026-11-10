@@ -7,6 +7,7 @@ import { AdminListApplicationAdministratorService } from "../services/AdminListA
 import { AdminListService } from "../services/AdminListService";
 import { BanlistService } from "../services/BanlistService";
 import { EntitlementService } from "../services/EntitlementService";
+import { GameService } from "../services/GameService";
 import { HostPresetService } from "../services/HostPresetService";
 import { ConnectorWebsocket } from "../services/ConnectorWebsocket";
 import { GHostWebSocket } from "../services/GHostWebsocket";
@@ -145,6 +146,7 @@ export type RestContextType = {
     adminListAppAdminApi: AdminListApplicationAdministratorService;
     banlistApi: BanlistService;
     entitlementApi: EntitlementService;
+    gameApi: GameService;
     mapDownloader: MapDownloaderService;
     mapUploader: MapUploaderService;
     mapsApi: MapService;
