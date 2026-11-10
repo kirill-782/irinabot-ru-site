@@ -1,9 +1,11 @@
 import { Button, Form, Icon, IconProps, Modal, SemanticShorthandItem } from "semantic-ui-react";
 import React, { useContext, useRef, useState } from "react";
-import { AppRuntimeSettingsContext, WebsocketContext } from "../../context";
+import { toast } from "@kokomi/react-semantic-toasts";
+import { AppRuntimeSettingsContext, RestContext, WebsocketContext } from "../../context";
 import { AuthContext } from "../../context";
 import { GameListGame } from "../../models/websocket/ServerGameList";
 import { ClientRequestUDPGameConverter } from "../../models/websocket/ClientRequestUDPGame";
+import { restGameToAddGameParams, sendGameToConnector } from "../../utils/ConnectorGameAdd";
 
 declare function ym(id: number, type: string, event: string): void;
 
@@ -19,11 +21,47 @@ function ConnectorAddButton({ game }: ConnectorAddButtonProps) {
     const [passwordModalOpen, setPasswordModalOpen] = useState(false);
     const [password, setPassword] = useState("");
     const [buttonOffset, setButtonOffset] = useState({ x: 0, y: 0 });
+    const [isRestGameLoading, setRestGameLoading] = useState(false);
 
-    const { language } = useContext(AppRuntimeSettingsContext);
+    const { language, linkCopyMode } = useContext(AppRuntimeSettingsContext);
     const lang = language.languageRepository;
+    const { gameApi } = useContext(RestContext);
+
+    // Игры из REST сокету неизвестны: данные для коннектора берём из GET /v1/games/{id}.
+    const requestRestGame = (restGameId: number, password?: string) => {
+        setRestGameLoading(true);
+
+        gameApi
+            .getGame(restGameId, password)
+            .then((fullGame) => {
+                sendGameToConnector(restGameToAddGameParams(fullGame), sockets.connectorSocket, linkCopyMode.copy);
+            })
+            .catch((e) => {
+                console.error(e);
+
+                const status = e?.response?.status;
+                let description: string = lang.connectorAddButtonRestErrorUnknown;
+
+                if (status === 404) description = lang.connectorAddButtonRestErrorNotFound;
+                if (status === 403) description = lang.connectorAddButtonRestErrorForbidden;
+
+                toast({
+                    title: lang.connectorAddButtonRestErrorTitle,
+                    description,
+                    icon: "x",
+                    color: "red",
+                    time: 15000,
+                });
+            })
+            .finally(() => setRestGameLoading(false));
+    };
 
     const requestConnectorGame = (password?: string) => {
+        if (game.restGame) {
+            requestRestGame(game.restGame.id, password);
+            return;
+        }
+
         const converter = new ClientRequestUDPGameConverter();
         sockets.ghostSocket.send(
             converter.assembly({
@@ -124,7 +162,8 @@ function ConnectorAddButton({ game }: ConnectorAddButtonProps) {
             >
                 <Button
                     icon={icon}
-                    disabled={!isEnabled}
+                    loading={isRestGameLoading}
+                    disabled={!isEnabled || isRestGameLoading}
                     color={isEnabled ? "green" : "red"}
                     basic
                     size="mini"

@@ -44,7 +44,8 @@ function GameJoinButton({ gameList, mapId, className }: GameJoinButtonProps) {
         let game: GameListGame | undefined;
 
         gameList.forEach((i) => {
-            if (!i.gameFlags.started && i.mapId === mapId && !i.gameFlags.hasPassword) {
+            // Игры из REST пропускаем: вход идёт через сокет, а они сокету неизвестны.
+            if (!i.gameFlags.started && i.mapId === mapId && !i.gameFlags.hasPassword && !i.restGame) {
                 game = i;
             }
         });

@@ -112,6 +112,10 @@ export const LanguageData = {
     connectorAddButtonEnterClosedGame: "Вход в закрытую игру",
     connectorAddButtonPassword: "Пароль",
     connectorAddButtonEnter: "Войти",
+    connectorAddButtonRestErrorTitle: "Не удалось добавить игру",
+    connectorAddButtonRestErrorNotFound: "Игра уже закрыта",
+    connectorAddButtonRestErrorForbidden: "Неверный пароль или нет доступа к игре",
+    connectorAddButtonRestErrorUnknown: "Не удалось получить данные игры. Попробуйте ещё раз",
 
     sendSignalButtonSend: "Отправить сигнал",
     sendSignalButtonSignalLabel: "Какой сигнал отправить в игру",

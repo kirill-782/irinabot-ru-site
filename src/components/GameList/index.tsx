@@ -78,6 +78,14 @@ function GameList({ gameList, selectedGame, setSelectedGame }: GameListProps) {
 
                     const adsRow = rowIndex === -1 ? null : remaingAdsRow.splice(rowIndex, 1)[0];
 
+                    // У игры из REST создателя может не быть (creatorID 0) — тогда показываем бота.
+                    const ownerCell =
+                        game.restGame && !game.creatorID ? (
+                            <span className="connectorId">{game.restGame.ownerBotName}</span>
+                        ) : (
+                            <ConnectorId id={game.creatorID} />
+                        );
+
                     return (
                         <React.Fragment key={game.gameCounter}>
                             <Table.Row
@@ -110,9 +118,7 @@ function GameList({ gameList, selectedGame, setSelectedGame }: GameListProps) {
                                 <Table.Cell>
                                     <GameListPlayers players={game.players} />
                                 </Table.Cell>
-                                <Table.Cell>
-                                    <ConnectorId id={game.creatorID} />
-                                </Table.Cell>
+                                <Table.Cell>{ownerCell}</Table.Cell>
                                 <Table.Cell>
                                     <ConnectorAddButton game={game} />
                                     <SendSignalButton game={game} />

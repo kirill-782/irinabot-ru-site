@@ -1,9 +1,14 @@
-import { useEffect } from "react";
+import { useCallback, useContext, useEffect, useRef } from "react";
+import { RestContext } from "../context";
 import { DEFAULT_GAME_LIST } from "../models/websocket/HeaderConstants";
 import { GameListGame, GameListGameFlags, ServerGameList } from "../models/websocket/ServerGameList";
 import { GHostPackageEvent, GHostWebSocket } from "./../services/GHostWebsocket";
 import { ClientGameListConverter, GAMELIST_FILTER_STARTED } from "../models/websocket/ClientGameList";
 import { FilterSettings } from "./useGameListFilter";
+import { isRestOnlyGame, restGameToGameListGame } from "../utils/RestGameList";
+
+// Ответ REST весит десятки КБ (~80 КБ на 90 лобби), поэтому опрашиваем его реже сокета (3 с).
+const REST_GAME_LIST_INTERVAL = 10000;
 
 interface GameListSubscribeOptions {
     ghostSocket: GHostWebSocket;
@@ -34,6 +39,8 @@ const replaceRules: Record<string, Partial<GameListGame>> = {
     },
 };
 
+// Ведёт два списка игр, из сокета и из REST, и отдаёт в onGameList их объединение.
+// Из REST берутся только игры ботов, которых нет в сокете (см. isRestOnlyGame).
 export const useGameListSubscribe = ({
     ghostSocket,
     isGameListLocked,
@@ -41,6 +48,22 @@ export const useGameListSubscribe = ({
     filters,
     ignoreFocusCheck,
 }: GameListSubscribeOptions) => {
+    const { gameApi } = useContext(RestContext);
+
+    // null — список по сокету ещё не приходил. До него ничего не отдаём, иначе таблица
+    // мигнёт одними REST-играми.
+    const socketGamesRef = useRef<GameListGame[] | null>(null);
+    const restGamesRef = useRef<GameListGame[]>([]);
+
+    const onGameListRef = useRef(onGameList);
+    onGameListRef.current = onGameList;
+
+    const publishGameList = useCallback(() => {
+        if (socketGamesRef.current === null) return;
+
+        onGameListRef.current([...socketGamesRef.current, ...restGamesRef.current]);
+    }, []);
+
     useEffect(() => {
         let intervalId;
 
@@ -70,7 +93,8 @@ export const useGameListSubscribe = ({
                     return i;
                 });
 
-                onGameList(replacedGames);
+                socketGamesRef.current = replacedGames;
+                publishGameList();
 
                 clearTimeout(intervalId);
                 intervalId = setTimeout(trySendGameList, 3000);
@@ -101,5 +125,44 @@ export const useGameListSubscribe = ({
             ghostSocket.removeEventListener("open", onConnectOpen);
             ghostSocket.removeEventListener("close", onConnectClose);
         };
-    }, [ghostSocket, isGameListLocked, filters?.noLoadStarted, onGameList, ignoreFocusCheck]);
+    }, [ghostSocket, isGameListLocked, filters?.noLoadStarted, publishGameList, ignoreFocusCheck]);
+
+    useEffect(() => {
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+        let abort: AbortController | undefined;
+
+        const loadRestGames = () => {
+            abort = new AbortController();
+            const { signal } = abort;
+
+            gameApi
+                .getGames(filters?.noLoadStarted ? { started: false } : undefined, { signal })
+                .then((games) => games.filter(isRestOnlyGame).map(restGameToGameListGame))
+                // Ошибка REST не ломает список: в нём остаются игры из сокета.
+                .catch((): GameListGame[] => [])
+                .then((restGames) => {
+                    if (signal.aborted) return;
+
+                    const hadRestGames = restGamesRef.current.length > 0;
+                    restGamesRef.current = restGames;
+
+                    if (hadRestGames || restGames.length > 0) publishGameList();
+
+                    timeoutId = setTimeout(tryLoadRestGames, REST_GAME_LIST_INTERVAL);
+                });
+        };
+
+        // Те же условия, что у сокета: вкладка в фокусе и список не заблокирован.
+        const tryLoadRestGames = () => {
+            if ((document.hasFocus() || ignoreFocusCheck) && !isGameListLocked) loadRestGames();
+            else timeoutId = setTimeout(tryLoadRestGames, 500);
+        };
+
+        tryLoadRestGames();
+
+        return () => {
+            clearTimeout(timeoutId);
+            abort?.abort();
+        };
+    }, [gameApi, isGameListLocked, filters?.noLoadStarted, ignoreFocusCheck, publishGameList]);
 };

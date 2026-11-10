@@ -47,6 +47,15 @@ export interface GameListGame {
     maxPlayers: number;
     orderID: number;
     players: Array<GameListPlayer>;
+    // Есть только у игр из REST (GET /v1/games), которых нет в сокете. У таких игр
+    // gameCounter = -restGame.id: сокетные команды к ним неприменимы, вход идёт через
+    // GET /v1/games/{id} (ConnectorAddButton), сигнал недоступен.
+    restGame?: GameListRestGame;
+}
+
+export interface GameListRestGame {
+    id: number;
+    ownerBotName: string;
 }
 
 export interface GameListPlayer {

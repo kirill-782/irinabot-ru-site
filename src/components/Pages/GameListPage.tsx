@@ -133,7 +133,8 @@ function GameListPage() {
                         </Button>
                     </NavLink>
 
-                    {selectedGame ? (
+                    {/* Игры сторонних ботов из REST могут прийти без карты (mapId 0) */}
+                    {selectedGame?.mapId ? (
                         <MapInfo mapId={selectedGame.mapId}></MapInfo>
                     ) : (
                         <OnlineStats gameList={gameList}></OnlineStats>

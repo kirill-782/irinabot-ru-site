@@ -32,6 +32,9 @@ function SendSignalButton({ game }: SendSignalButtonProps) {
         setSignal("");
     }, []);
 
+    // Сигнал уходит через сокет по gameCounter, а игры из REST сокету неизвестны.
+    if (game.restGame) return null;
+
     if (auth.currentAuth?.connectorId !== game.creatorID && !auth.accessMask.hasAccess(AccessMaskBit.ACCESS_ROOT))
         return null;
 
