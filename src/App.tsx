@@ -4,6 +4,7 @@ import {
     AuthAction,
     AuthContext,
     AuthData,
+    FeatureFlagContext,
     SelectUserFunctionHolder,
     WebsocketContext,
 } from "./context";
@@ -28,6 +29,8 @@ import SitePrepareLoader from "./components/SitePrepareLoader";
 import { useLanguage } from "./hooks/useLanguage";
 import { Header } from "semantic-ui-react";
 import { useLinkAlternate } from "./hooks/useLinkAlternate";
+import { FeatureFlagData, FeatureFlagRepository } from "./config/FeatureFlags";
+import { importFeatureFlags } from "./utils/FeatureFlagUtils";
 
 function App() {
     const [ghostSocket, isGHostSocketConnected] = useGHostSocket({
@@ -56,7 +59,9 @@ function App() {
 
     const [selectLanguage, pushLanguageData, getString, currentLocale, data] = useLanguage();
 
-    // Фиксики останутся пока не загрузятся стили и языки
+    const [featureFlags, setFeatureFlags] = useState<FeatureFlagRepository>(FeatureFlagData);
+
+    // Фиксики останутся пока не загрузятся стили, языки и фичафлаги
 
     const [dynamicImportReady, setDynamicImportReady] = useState(false);
     const [dynamicImportError, setDynamicImportError] = useState("");
@@ -70,13 +75,20 @@ function App() {
         const locale = getLocale();
         document.documentElement.lang = locale;
 
-        Promise.allSettled([theme, selectLanguage(locale)]).then((e) => {
+        const featureFlagsLoad = importFeatureFlags()
+            .then(setFeatureFlags)
+            .catch((e) => {
+                console.error(e);
+            });
+
+        Promise.allSettled([theme, selectLanguage(locale), featureFlagsLoad]).then((e) => {
             if (e[0].status === "rejected") {
                 setDynamicImportError("Load theme error: " + JSON.stringify(e[0]));
                 return;
             }
 
-            // Ignore language promise result: If it is rejected, the built-in language pack will be used
+            // Ignore language and feature flags promise results: If they are rejected,
+            // the built-in language pack and feature flags will be used
             setDynamicImportReady(true);
         });
     }, []);
@@ -92,53 +104,55 @@ function App() {
     }
 
     return (
-        <WebsocketContext.Provider
-            value={{
-                ghostSocket,
-                isGHostSocketConnected,
-                connectorSocket,
-                isConnectorSocketConnected,
-            }}
-        >
-            <AppRuntimeSettingsContext.Provider
+        <FeatureFlagContext.Provider value={featureFlags}>
+            <WebsocketContext.Provider
                 value={{
-                    linkCopyMode: { copy: linkCopyMode, setCopy: setLinkCopyMode },
-                    gameList: { locked: gameListLocked, setLocked: setGameListLocked },
-                    chat: {
-                        selectUser,
-                        setSelectUser,
-                    },
-                    language: {
-                        selectLanguage,
-                        getString,
-                        currentLocale,
-                        languageRepository: data,
-                    },
+                    ghostSocket,
+                    isGHostSocketConnected,
+                    connectorSocket,
+                    isConnectorSocketConnected,
                 }}
             >
-                <AuthContext.Provider
+                <AppRuntimeSettingsContext.Provider
                     value={{
-                        auth: authState as AuthData,
-                        dispatchAuth: authDispatcher as React.Dispatch<AuthAction>,
+                        linkCopyMode: { copy: linkCopyMode, setCopy: setLinkCopyMode },
+                        gameList: { locked: gameListLocked, setLocked: setGameListLocked },
+                        chat: {
+                            selectUser,
+                            setSelectUser,
+                        },
+                        language: {
+                            selectLanguage,
+                            getString,
+                            currentLocale,
+                            languageRepository: data,
+                        },
                     }}
                 >
-                    <SiteOnlineStatsProvider ghostSocket={ghostSocket}>
-                        <AfterContextApp>
-                            <RouteList />
-                            <RegisterAccountModal
-                                open={needRegisterModal}
-                                onApprove={() => {
-                                    authDispatcher({ action: "setForce", payload: true });
-                                }}
-                                onReject={() => {
-                                    authDispatcher({ action: "clearCredentials" });
-                                }}
-                            ></RegisterAccountModal>
-                        </AfterContextApp>
-                    </SiteOnlineStatsProvider>
-                </AuthContext.Provider>
-            </AppRuntimeSettingsContext.Provider>
-        </WebsocketContext.Provider>
+                    <AuthContext.Provider
+                        value={{
+                            auth: authState as AuthData,
+                            dispatchAuth: authDispatcher as React.Dispatch<AuthAction>,
+                        }}
+                    >
+                        <SiteOnlineStatsProvider ghostSocket={ghostSocket}>
+                            <AfterContextApp>
+                                <RouteList />
+                                <RegisterAccountModal
+                                    open={needRegisterModal}
+                                    onApprove={() => {
+                                        authDispatcher({ action: "setForce", payload: true });
+                                    }}
+                                    onReject={() => {
+                                        authDispatcher({ action: "clearCredentials" });
+                                    }}
+                                ></RegisterAccountModal>
+                            </AfterContextApp>
+                        </SiteOnlineStatsProvider>
+                    </AuthContext.Provider>
+                </AppRuntimeSettingsContext.Provider>
+            </WebsocketContext.Provider>
+        </FeatureFlagContext.Provider>
     );
 }
 

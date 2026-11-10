@@ -1,6 +1,6 @@
 import React, { useContext, useMemo } from "react";
 import { Button, Dropdown, Form, Header, Icon, Input, Segment, Table } from "semantic-ui-react";
-import { AppRuntimeSettingsContext } from "../../context";
+import { AppRuntimeSettingsContext, FeatureFlagContext } from "../../context";
 import { UseBanlistTemplateDraftResult } from "../../hooks/useBanlistTemplateDraft";
 import { BanlistAction } from "../../models/rest/Banlist";
 import {
@@ -17,8 +17,9 @@ interface BanlistTemplateGraduationTableProps {
 function BanlistTemplateGraduationTable({ draft }: BanlistTemplateGraduationTableProps) {
     const { language } = useContext(AppRuntimeSettingsContext);
     const t = language.getString;
+    const { banlistNotifyAction } = useContext(FeatureFlagContext);
 
-    const actionOptions = useMemo(() => buildActionOptions(t), [t]);
+    const actionOptions = useMemo(() => buildActionOptions(t, banlistNotifyAction), [t, banlistNotifyAction]);
     const unitOptions = useMemo(() => buildUnitOptions(t), [t]);
     const deferredUnitOptions = useMemo(() => buildDeferredUnitOptions(t), [t]);
 

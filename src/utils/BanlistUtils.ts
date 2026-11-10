@@ -1,4 +1,3 @@
-import { BANLIST_NOTIFY_ACTION_ENABLED } from "../config/ApplicationConfig";
 import { GetLanguageStaring } from "../hooks/useLanguage";
 import { LanguageRepositoryKeys } from "../localization/Lang";
 import {
@@ -23,10 +22,10 @@ export const BANLIST_ACTIONS: BanlistAction[] = ["WARNING", "CHAT_RESTRICTION", 
 
 // действия для ступени градации: NONE — «ничего не делать», NOTIFY — «разовое
 // уведомление без записи бана» (оба засчитывают нарушение, но записи не создают).
-// NOTIFY скрывается фичатоглом BANLIST_NOTIFY_ACTION_ENABLED, пока бекенд не раскатан.
+// NOTIFY скрывается фичафлагом banlistNotifyAction (см. buildActionOptions), пока бекенд не раскатан.
 export const BANLIST_GRADUATION_ACTIONS: BanlistAction[] = [
     "NONE",
-    ...(BANLIST_NOTIFY_ACTION_ENABLED ? (["NOTIFY"] as BanlistAction[]) : []),
+    "NOTIFY",
     "WARNING",
     "CHAT_RESTRICTION",
     "ENTER_GAME_RESTRICTION",

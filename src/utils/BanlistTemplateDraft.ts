@@ -49,8 +49,9 @@ export type TemplateDraftPayloadResult =
 
 export type DurationUnitOption = { key: DurationUnit; value: DurationUnit; text: string };
 
-export const buildActionOptions = (t: GetLanguageStaring) =>
-    BANLIST_GRADUATION_ACTIONS.map((action) => ({
+// notifyActionEnabled — фичафлаг banlistNotifyAction
+export const buildActionOptions = (t: GetLanguageStaring, notifyActionEnabled: boolean) =>
+    BANLIST_GRADUATION_ACTIONS.filter((action) => notifyActionEnabled || action !== "NOTIFY").map((action) => ({
         key: action,
         value: action,
         text: actionLongLabel(t, action),

@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef } from "react";
-import { RestContext } from "../context";
+import { FeatureFlagContext, RestContext } from "../context";
 import { DEFAULT_GAME_LIST } from "../models/websocket/HeaderConstants";
 import { GameListGame, GameListGameFlags, ServerGameList } from "../models/websocket/ServerGameList";
 import { GHostPackageEvent, GHostWebSocket } from "./../services/GHostWebsocket";
@@ -41,6 +41,7 @@ const replaceRules: Record<string, Partial<GameListGame>> = {
 
 // Ведёт два списка игр, из сокета и из REST, и отдаёт в onGameList их объединение.
 // Из REST берутся только игры ботов, которых нет в сокете (см. isRestOnlyGame).
+// Каждый источник выключается своим фичафлагом (gameListWebsocket, gameListRest).
 export const useGameListSubscribe = ({
     ghostSocket,
     isGameListLocked,
@@ -49,10 +50,12 @@ export const useGameListSubscribe = ({
     ignoreFocusCheck,
 }: GameListSubscribeOptions) => {
     const { gameApi } = useContext(RestContext);
+    const { gameListRest, gameListWebsocket } = useContext(FeatureFlagContext);
 
     // null — список по сокету ещё не приходил. До него ничего не отдаём, иначе таблица
-    // мигнёт одними REST-играми.
-    const socketGamesRef = useRef<GameListGame[] | null>(null);
+    // мигнёт одними REST-играми. Без списка по сокету ждать нечего — считаем его пустым.
+    // Фичафлаги после старта сайта не меняются, поэтому начального значения достаточно.
+    const socketGamesRef = useRef<GameListGame[] | null>(gameListWebsocket ? null : []);
     const restGamesRef = useRef<GameListGame[]>([]);
 
     const onGameListRef = useRef(onGameList);
@@ -65,6 +68,8 @@ export const useGameListSubscribe = ({
     }, []);
 
     useEffect(() => {
+        if (!gameListWebsocket) return;
+
         let intervalId;
 
         const sendGameListRequest = () => {
@@ -125,9 +130,11 @@ export const useGameListSubscribe = ({
             ghostSocket.removeEventListener("open", onConnectOpen);
             ghostSocket.removeEventListener("close", onConnectClose);
         };
-    }, [ghostSocket, isGameListLocked, filters?.noLoadStarted, publishGameList, ignoreFocusCheck]);
+    }, [ghostSocket, isGameListLocked, filters?.noLoadStarted, publishGameList, ignoreFocusCheck, gameListWebsocket]);
 
     useEffect(() => {
+        if (!gameListRest) return;
+
         let timeoutId: ReturnType<typeof setTimeout> | undefined;
         let abort: AbortController | undefined;
 
@@ -137,7 +144,9 @@ export const useGameListSubscribe = ({
 
             gameApi
                 .getGames(filters?.noLoadStarted ? { started: false } : undefined, { signal })
-                .then((games) => games.filter(isRestOnlyGame).map(restGameToGameListGame))
+                // Без списка по сокету REST — единственный источник: берём все игры, включая
+                // игры ботов из GAME_LIST_WEBSOCKET_BOT_IDS.
+                .then((games) => (gameListWebsocket ? games.filter(isRestOnlyGame) : games).map(restGameToGameListGame))
                 // Ошибка REST не ломает список: в нём остаются игры из сокета.
                 .catch((): GameListGame[] => [])
                 .then((restGames) => {
@@ -164,5 +173,13 @@ export const useGameListSubscribe = ({
             clearTimeout(timeoutId);
             abort?.abort();
         };
-    }, [gameApi, isGameListLocked, filters?.noLoadStarted, ignoreFocusCheck, publishGameList]);
+    }, [
+        gameApi,
+        isGameListLocked,
+        filters?.noLoadStarted,
+        ignoreFocusCheck,
+        publishGameList,
+        gameListRest,
+        gameListWebsocket,
+    ]);
 };

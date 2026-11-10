@@ -23,6 +23,7 @@ import { ApiTokenHolder } from "../utils/ApiTokenHolder";
 import { ServerWebsocketConnectStats } from "../models/websocket/ServerWebsocketConnectStats";
 import { ServerUserAuth } from "./../models/websocket/ServerUserAuth";
 import { LanguageRepository } from "../localization/Lang";
+import { FeatureFlagData, FeatureFlagRepository } from "../config/FeatureFlags";
 
 // Socket Context
 
@@ -63,6 +64,13 @@ export type AppRuntimeSettingsContextType = {
 };
 
 export const AppRuntimeSettingsContext = createContext<AppRuntimeSettingsContextType>(null);
+
+// Feature flags context
+//
+// Фичафлаги из GET /v1/features/webapp поверх запечённого FeatureFlagData (config/FeatureFlags).
+// Грузятся до старта сайта и дальше не меняются.
+
+export const FeatureFlagContext = createContext<FeatureFlagRepository>(FeatureFlagData);
 
 // Site online stats context
 //

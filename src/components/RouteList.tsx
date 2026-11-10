@@ -1,10 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useContext, useMemo } from "react";
-import { AuthContext } from "../context";
+import { AuthContext, FeatureFlagContext } from "../context";
 import React from "react";
 import ForbiddenPage from "./Pages/ForbiddenPage";
 import Layout from "./Layout";
 import { getAccessibleAdminSections } from "./Pages/AdminSections";
+import { FeatureFlagKeys } from "../config/FeatureFlags";
 
 const AutopayPage = React.lazy(() => import("./Pages/AutopayPage"));
 const AdminListDetailsPage = React.lazy(() => import("./Pages/AdminListDetailsPage"));
@@ -61,6 +62,8 @@ type ConditionalRoute = {
     requireAuth?: boolean;
     requireToken?: boolean;
     waitAuth?: boolean;
+    // Фичафлаг раздела: при выключенном раздел отдаёт 404, как будто его нет
+    featureFlag?: FeatureFlagKeys;
 } & (CondirionalRouteIndex | CondirionalRoutePath);
 
 interface CheckRouteResult {
@@ -110,6 +113,7 @@ const routes: ConditionalRoute[] = [
             },
             {
                 path: "admin-list",
+                featureFlag: "adminList",
                 requireAuth: true,
                 requireToken: true,
                 routes: [
@@ -129,6 +133,7 @@ const routes: ConditionalRoute[] = [
             },
             {
                 path: "banlist",
+                featureFlag: "banlist",
                 requireAuth: true,
                 requireToken: true,
                 routes: [
@@ -241,6 +246,7 @@ const routes: ConditionalRoute[] = [
 
 function RouteList() {
     const auth = useContext(AuthContext).auth;
+    const featureFlags = useContext(FeatureFlagContext);
 
     const resultRoutes = useMemo(() => {
         const hasAccessToRoute = ({
@@ -362,6 +368,10 @@ function RouteList() {
         });
 
         const getRoutesNode = (i: ConditionalRoute, key: number) => {
+            if (i.featureFlag && !featureFlags[i.featureFlag]) {
+                return <Route key={key} index={i.index} path={i.path} element={<NotFoundPage />} />;
+            }
+
             const checkResult = hasAccessToRoute(i);
 
             const canAccess = checkResult.hasAccess && (!checkResult.waitAuth || authReady || !auth.authCredentials);
@@ -380,7 +390,7 @@ function RouteList() {
         };
 
         return preparedRoutes.map(getRoutesNode);
-    }, [auth]);
+    }, [auth, featureFlags]);
 
     return <Routes>{resultRoutes}</Routes>;
 }
