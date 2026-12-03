@@ -2,7 +2,7 @@ import { RoleDraft } from "../components/AdminList/interfaces";
 import { toDateTimeLocalInputValue } from "./AdminListUtils";
 
 // Модель ролей админ-листа на стороне фронта (словаря с бэкенда пока нет).
-// Источник истины — game_commands.md: маппинг команда→право и флаги доступа.
+// Источник истины — kb:Документация/ghost/Справочник/game_commands: маппинг команда→право и флаги доступа.
 //
 // Базовая модель: права (PERMISSION_*) первичны — это AccessMask бота. Команды
 // (COMMAND_*) вторичны: каждая привязана к управляющему праву, а проверка доступа
@@ -35,7 +35,7 @@ export const COMMAND_GROUP_ORDER: readonly string[] = [
     "PERMISSION_BAN_LIST_MANAGE",
 ];
 
-// Команда → управляющее право (из game_commands.md).
+// Команда → управляющее право (из kb:Документация/ghost/Справочник/game_commands).
 // Для команд с альтернативами (OR) берём первичное право из таблицы прав.
 export const COMMAND_PERMISSION: Record<string, string> = {
     // PERMISSION_GAME_MANAGE
@@ -105,7 +105,7 @@ export const COMMAND_PERMISSION: Record<string, string> = {
     COMMAND_DELBAN: "PERMISSION_BAN_LIST_MANAGE",
 };
 
-// Команды с альтернативным правом (game_commands.md: «X или Y»), где оба права —
+// Команды с альтернативным правом (kb:Документация/ghost/Справочник/game_commands: «X или Y»), где оба права —
 // реальные группы админ-листа. Такие команды показываем в каждой из этих групп.
 // (Альтернативы вида GAME_LIST_INSERT / GAME_LIMITED_ADMIN не входят в роли
 // админ-листа, поэтому для них вторая группа не создаётся.)
