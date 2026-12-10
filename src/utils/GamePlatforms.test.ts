@@ -19,8 +19,9 @@ describe("GamePlatforms utilities", () => {
         expect(getGamePlatformLabel(null)).toBe("");
     });
 
-    test("selects default platform preferring iccup, otherwise first entry", () => {
+    test("selects default platform preferring iccup, skipping hidden platforms, otherwise first entry", () => {
         expect(getDefaultGamePlatform(DEFAULT_GAME_PLATFORMS)).toBe("iccup");
+        expect(getDefaultGamePlatform(["self_platform", "other", "rubattle_net"])).toBe("other");
         expect(getDefaultGamePlatform(["other", "rubattle_net"])).toBe("other");
         expect(getDefaultGamePlatform([])).toBe("iccup");
     });
@@ -28,11 +29,12 @@ describe("GamePlatforms utilities", () => {
     test("checks membership with trim and case-insensitive normalization", () => {
         expect(isKnownGamePlatform("  ICCUP ", DEFAULT_GAME_PLATFORMS)).toBe(true);
         expect(isKnownGamePlatform("other", DEFAULT_GAME_PLATFORMS)).toBe(true);
+        expect(isKnownGamePlatform("self_platform", DEFAULT_GAME_PLATFORMS)).toBe(true);
         expect(isKnownGamePlatform("I", DEFAULT_GAME_PLATFORMS)).toBe(false);
         expect(isKnownGamePlatform("", DEFAULT_GAME_PLATFORMS)).toBe(false);
     });
 
-    test("builds dropdown options and preserves legacy value at top with warning label", () => {
+    test("builds dropdown options hiding self_platform and preserves legacy value at top with warning label", () => {
         const options = buildGamePlatformOptions(
             ["iccup", "other", "rubattle_net", "self_platform", "custom_net"],
             undefined,
@@ -43,6 +45,7 @@ describe("GamePlatforms utilities", () => {
             key: "legacy:I",
             value: "I",
             text: "I (устаревшее значение)",
+            description: undefined,
         });
         expect(options[1]).toEqual({
             key: "iccup",
@@ -50,11 +53,27 @@ describe("GamePlatforms utilities", () => {
             text: "iCCup",
             description: "iccup",
         });
+        expect(options.find((o) => o.value === "self_platform")).toBeUndefined();
         expect(options.find((o) => o.value === "custom_net")).toEqual({
             key: "custom_net",
             value: "custom_net",
             text: "custom_net",
             description: undefined,
+        });
+    });
+
+    test("preserves existing self_platform currentValue without legacy warning label", () => {
+        const options = buildGamePlatformOptions(
+            ["iccup", "other", "rubattle_net", "self_platform"],
+            undefined,
+            "self_platform"
+        );
+
+        expect(options[0]).toEqual({
+            key: "legacy:self_platform",
+            value: "self_platform",
+            text: "IrInA (своя платформа)",
+            description: "self_platform",
         });
     });
 

@@ -10,13 +10,27 @@ export const DEFAULT_GAME_PLATFORMS: string[] = [
     "self_platform",
 ];
 
+// Платформы, скрытые из UI-списков выбора (бан-лист, хост-пресеты):
+// self_platform предназначен только для сторонних ботов, публикующих свои игры.
+export const HIDDEN_SELECTOR_GAME_PLATFORMS: readonly string[] = ["self_platform"];
+
 export const normalizeGamePlatformCode = (value?: string | null): string =>
     (value ?? "").trim().toLowerCase();
 
-export const getDefaultGamePlatform = (platforms: readonly string[] = DEFAULT_GAME_PLATFORMS): string => {
+export const getSelectableGamePlatforms = (
+    platforms: readonly string[] = DEFAULT_GAME_PLATFORMS
+): string[] => {
     const source = platforms.length > 0 ? platforms : DEFAULT_GAME_PLATFORMS;
-    if (source.includes("iccup")) return "iccup";
-    return source[0];
+    const visible = source.filter(
+        (code) => !HIDDEN_SELECTOR_GAME_PLATFORMS.includes(normalizeGamePlatformCode(code))
+    );
+    return visible.length > 0 ? visible : [...source];
+};
+
+export const getDefaultGamePlatform = (platforms: readonly string[] = DEFAULT_GAME_PLATFORMS): string => {
+    const selectable = getSelectableGamePlatforms(platforms);
+    if (selectable.includes("iccup")) return "iccup";
+    return selectable[0];
 };
 
 export const isKnownGamePlatform = (
@@ -61,8 +75,9 @@ export const buildGamePlatformOptions = (
     currentValue?: string | null
 ): DropdownItemProps[] => {
     const source = platforms.length > 0 ? platforms : DEFAULT_GAME_PLATFORMS;
+    const selectable = getSelectableGamePlatforms(source);
 
-    const options: DropdownItemProps[] = source.map((code) => {
+    const options: DropdownItemProps[] = selectable.map((code) => {
         const label = getGamePlatformLabel(code, t);
         return {
             key: code,
@@ -73,7 +88,7 @@ export const buildGamePlatformOptions = (
     });
 
     const rawCurrent = currentValue ?? "";
-    if (rawCurrent.trim() && !source.includes(rawCurrent)) {
+    if (rawCurrent.trim() && !selectable.includes(rawCurrent)) {
         const isKnownNormalized = isKnownGamePlatform(rawCurrent, source);
         const legacyText = isKnownNormalized
             ? getGamePlatformLabel(rawCurrent, t)
@@ -85,6 +100,7 @@ export const buildGamePlatformOptions = (
             key: `legacy:${rawCurrent}`,
             value: rawCurrent,
             text: legacyText,
+            description: isKnownNormalized && legacyText !== rawCurrent ? rawCurrent : undefined,
         });
     }
 
