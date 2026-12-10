@@ -1,9 +1,11 @@
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import { Button, Form, Header, Icon, Label, Message, Segment, Table } from "semantic-ui-react";
 import { AppRuntimeSettingsContext } from "../../context";
 import { useBanlistCheck } from "../../hooks/useBanlistCheck";
+import { useBanlistSubject } from "../../hooks/useBanlistSubject";
 import { formatExpire, subjectString } from "../../utils/BanlistUtils";
 import BanlistActionText from "./BanlistActionText";
+import BanlistSubjectFields from "./BanlistSubjectFields";
 
 interface BanlistCheckTabProps {
     banlistId: number;
@@ -13,16 +15,21 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
     const { language } = useContext(AppRuntimeSettingsContext);
     const t = language.getString;
 
-    const [userId, setUserId] = useState("");
-    const [pvpgnRealm, setPvpgnRealm] = useState("");
-    const [pvpgnName, setPvpgnName] = useState("");
-    const [ip, setIp] = useState("");
-    const [hardwareId, setHardwareId] = useState("");
+    const subject = useBanlistSubject();
 
     const { result, isLoading, errorMessage, check } = useBanlistCheck(banlistId);
 
-    const handleCheck = () =>
-        check({ userId, pvpgnRealm, pvpgnName, ip, hardwareId });
+    const handleCheck = () => {
+        const built = subject.buildSubject();
+
+        return check({
+            userId: built.matchUserId || "",
+            pvpgnRealm: built.matchPvpgnRealm || "",
+            pvpgnName: built.matchPvpgnName || "",
+            ip: built.matchIpCidr || "",
+            hardwareId: built.matchHardwareId || "",
+        });
+    };
 
     const restrictions = result?.restrictions || [];
 
@@ -34,40 +41,11 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
                     <Header.Subheader>{t("banlistCheckHint")}</Header.Subheader>
                 </Header>
                 <Form>
-                    <Form.Group widths="equal">
-                        <Form.Input
-                            label="userId"
-                            onChange={(_, data) => setUserId(data.value)}
-                            placeholder="u-8f2a-9001"
-                            value={userId}
-                        />
-                        <Form.Input
-                            label="pvpgnRealm"
-                            onChange={(_, data) => setPvpgnRealm(data.value)}
-                            placeholder="EU, RU..."
-                            value={pvpgnRealm}
-                        />
-                        <Form.Input
-                            label="pvpgnName"
-                            onChange={(_, data) => setPvpgnName(data.value)}
-                            placeholder="nickname"
-                            value={pvpgnName}
-                        />
-                    </Form.Group>
-                    <Form.Group widths="equal">
-                        <Form.Input
-                            label="IP"
-                            onChange={(_, data) => setIp(data.value)}
-                            placeholder="10.0.0.5"
-                            value={ip}
-                        />
-                        <Form.Input
-                            label="Hardware ID"
-                            onChange={(_, data) => setHardwareId(data.value)}
-                            placeholder="HWID-xxxx"
-                            value={hardwareId}
-                        />
-                    </Form.Group>
+                    <BanlistSubjectFields
+                        ipLabel="IP"
+                        ipPlaceholder="10.0.0.5"
+                        subject={subject}
+                    />
                 </Form>
                 <Button loading={isLoading} onClick={() => void handleCheck()} primary>
                     <Icon name="search" />

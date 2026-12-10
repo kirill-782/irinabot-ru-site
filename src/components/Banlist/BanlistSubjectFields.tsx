@@ -15,6 +15,8 @@ interface BanlistSubjectFieldsProps {
     // в режиме редактирования сам субъект (userId/pvpgn) менять нельзя; IP/HWID
     // остаются доступными — они правятся отдельным патчем субъекта
     disabled?: boolean;
+    ipLabel?: string;
+    ipPlaceholder?: string;
 }
 
 // результат для semantic Search; title — техническое поле (ключ/значение), отображение через resultRenderer
@@ -47,7 +49,7 @@ const renderNicknameResult = (result: SearchResultProps) => {
 // текстовый ввод pvpgnName + дополнительное поле pvpgnRealm. Ниже — опциональные IP/HWID.
 // Рендерится внутри <Form>. Состояние держит useBanlistSubject.
 function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
-    const { subject, disabled } = props;
+    const { subject, disabled, ipLabel = "IP (CIDR)", ipPlaceholder = "10.0.0.0/24" } = props;
 
     const { language } = useContext(AppRuntimeSettingsContext);
     const { userNicknameApi } = useContext(RestContext);
@@ -195,9 +197,9 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
 
             <Form.Group widths="equal">
                 <Form.Input
-                    label="IP (CIDR)"
+                    label={ipLabel}
                     onChange={(_, data) => subject.setIpCidr(data.value)}
-                    placeholder="10.0.0.0/24"
+                    placeholder={ipPlaceholder}
                     value={subject.ipCidr}
                 />
                 <Form.Input
