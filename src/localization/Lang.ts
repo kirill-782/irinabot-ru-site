@@ -720,6 +720,7 @@ export const LanguageData = {
     replayTechnicalReforgedProfiles: "Профили Reforged",
 
     nicknameColorPickerSelectColor: "Выберите цвет",
+    nicknameColorPickerInvalidColor: "Введите 6 символов HEX или RGB с числами от 0 до 255.",
     nicknameColorPickerPreview: "Предпросмотр",
     nicknameColorPickerSaveColor: "Сохранить цвет",
     mapDownloadError: "Ошибка скачивания карты",

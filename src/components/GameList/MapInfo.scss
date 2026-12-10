@@ -25,7 +25,7 @@
     }
 
     img {
-        border: 2px solid blue;
+        border: 2px solid var(--link-text-color, blue);
         width: 100%;
         margin-bottom: 20px;
     }
@@ -40,7 +40,7 @@
     }
 
     span {
-        color: #db2828;
+        color: var(--error-text-color, #db2828);
         font-size: 1.2857142857em;
         width: 100%;
         display: inline-block;

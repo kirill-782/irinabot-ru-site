@@ -26,6 +26,12 @@
     color: var(--muted-text-color, rgba(0, 0, 0, 0.6));
 }
 
+.config-field-error {
+    color: var(--error-text-color, #db2828);
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
 .config-toolbar {
     margin-bottom: 1rem;
 }

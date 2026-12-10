@@ -3,3 +3,148 @@
         margin-top: 20px;
     }
 }
+
+// JSONEditor's sort and transform dialogs are mounted outside the page container.
+html.dark .jsoneditor-modal {
+    background-color: #262626 !important;
+    color: #dadada;
+
+    .pico-modal-header {
+        background-color: #2a2a2a;
+    }
+
+    table th,
+    table td {
+        color: inherit;
+    }
+
+    select,
+    textarea,
+    input,
+    input[type="text"],
+    input[type="text"]:focus,
+    #query,
+    .jsoneditor-transform-preview,
+    .selectr-selected,
+    .selectr-options-container {
+        background: #141414;
+        border-color: #555;
+        color: #dadada;
+    }
+
+    .jsoneditor-transform-preview.jsoneditor-error {
+        color: var(--error-text-color);
+    }
+
+    .jsoneditor-jmespath-label {
+        color: var(--link-text-color);
+    }
+
+    .selectr-option.active,
+    .selectr-option.selected {
+        background-color: #363636;
+        color: #dadada;
+    }
+}
+
+html.dark .edit-config-page .json-editor {
+    .jsoneditor,
+    .jsoneditor-menu {
+        border-color: #444;
+    }
+
+    .jsoneditor-menu,
+    .jsoneditor-navigation-bar,
+    .jsoneditor-statusbar {
+        background-color: #2a2a2a;
+        border-color: #444;
+        color: var(--muted-text-color);
+    }
+
+    .jsoneditor-tree,
+    .jsoneditor-text,
+    .jsoneditor-frame,
+    .jsoneditor-search input {
+        background-color: #141414;
+        color: #dadada;
+    }
+
+    .jsoneditor-field,
+    .jsoneditor-value,
+    .jsoneditor-contextmenu .jsoneditor-menu button {
+        color: #dadada;
+    }
+
+    .jsoneditor-value.jsoneditor-string {
+        color: #8ed097;
+    }
+
+    .jsoneditor-value.jsoneditor-number {
+        color: var(--error-text-color);
+    }
+
+    .jsoneditor-value.jsoneditor-boolean {
+        color: #edb67d;
+    }
+
+    .jsoneditor-value.jsoneditor-null,
+    .jsoneditor-value.jsoneditor-url {
+        color: var(--link-text-color);
+    }
+
+    .jsoneditor-readonly,
+    .jsoneditor-separator,
+    .jsoneditor-treepath,
+    .jsoneditor-default {
+        color: var(--muted-text-color);
+    }
+
+    .jsoneditor-tree .jsoneditor-show-more {
+        background-color: #2a2a2a;
+        color: var(--muted-text-color);
+
+        a {
+            color: var(--link-text-color);
+        }
+    }
+
+    .jsoneditor-tree button.jsoneditor-button,
+    .jsoneditor-search button,
+    .jsoneditor-contextmenu .jsoneditor-icon,
+    .jsoneditor-contextmenu .jsoneditor-expand {
+        filter: invert(1);
+    }
+
+    .jsoneditor-tree button.jsoneditor-schema-error {
+        filter: none;
+    }
+
+    .jsoneditor-tree button.jsoneditor-button:focus {
+        background-color: #ccc;
+    }
+
+    .jsoneditor-contextmenu .jsoneditor-menu button:hover,
+    .jsoneditor-contextmenu .jsoneditor-menu button:focus,
+    .jsoneditor-contextmenu .jsoneditor-menu li ul li button:hover,
+    .jsoneditor-contextmenu .jsoneditor-menu li ul li button:focus,
+    tr.jsoneditor-highlight,
+    tr.jsoneditor-selected {
+        background-color: #363636;
+    }
+
+    .jsoneditor-contextmenu .jsoneditor-menu button.jsoneditor-selected,
+    .jsoneditor-contextmenu .jsoneditor-menu button.jsoneditor-selected:hover,
+    .jsoneditor-contextmenu .jsoneditor-menu button.jsoneditor-selected:focus {
+        background-color: #254c73;
+    }
+
+    :is(.jsoneditor-field, .jsoneditor-value):is([contenteditable="true"]:hover, [contenteditable="true"]:focus, .jsoneditor-highlight) {
+        background-color: #332b17;
+        border-color: #8e7134;
+    }
+
+    :is(.jsoneditor-field, .jsoneditor-value).jsoneditor-highlight-active {
+        background-color: #403116;
+        border-color: #b28c40;
+    }
+}

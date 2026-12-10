@@ -3,6 +3,8 @@
 *******************************/
 
 $background: #262626;
+$verticalBackground: $background;
+$subMenuTextColor: $lightTextColor;
 
 /* Solid (non-inverted) menu item states. Default uses transparent black overlays
    which are invisible on a dark surface, so use transparent white instead. */
@@ -10,7 +12,14 @@ $hoverItemBackground: rgba(255, 255, 255, 0.05);
 $activeItemBackground: rgba(255, 255, 255, 0.1);
 $activeHoverItemBackground: rgba(255, 255, 255, 0.13);
 
-$dropdownBackground: #666666;
+$dropdownBackground: $inputBackground;
+$dropdownHoveredItemBackground: $hoverItemBackground;
+$dropdownActiveItemBackground: $activeItemBackground;
+$secondaryItemColor: $lightTextColor;
+$secondaryHoverItemBackground: $hoverItemBackground;
+$secondaryActiveItemBackground: $activeItemBackground;
+$secondaryActiveHoverItemBackground: $activeHoverItemBackground;
+$paginationActiveBackground: $activeItemBackground;
 $tabularActiveBackground: #101010;
 $tabularBorderColor: #444;
 $tabularActiveColor: #adadad;

@@ -2,6 +2,14 @@
     User Variable Overrides
 *******************************/
 $selectionBorderColor: rgba(255, 255, 255, 0.16);
+$selectionBorder: 1px solid $selectionBorderColor;
 $selectionHoverBorderColor: rgba(255, 255, 255, 0.28);
 $defaultTextColor: $inputPlaceholderColor;
 $defaultTextFocusColor: $inputPlaceholderFocusColor;
+$menuBackground: $inputBackground;
+$pointingArrowBackground: $menuBackground;
+$hoveredItemBackground: rgba(255, 255, 255, 0.08);
+$selectedBackground: $hoveredItemBackground;
+$errorItemHoverBackground: mix($red, $errorBackgroundColor, 12%);
+$errorItemActiveBackground: mix($red, $errorBackgroundColor, 18%);
+$errorLabelBackground: $errorItemActiveBackground;

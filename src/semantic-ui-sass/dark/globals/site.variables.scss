@@ -32,6 +32,8 @@ $pink: #d15294;
 $brown: #a8714d;
 
 $primaryColor: $blue;
+$linkColor: #66a8e7;
+$linkHoverColor: #9ac8f3;
 
 /*--- Colored Text ---*/
 $redTextColor: $red;
@@ -210,6 +212,9 @@ $focusedFormMutedBorderColor: rgba(96, 165, 250, 0.55);
 
 $inputHighlightBackground: #aaaaaf;
 $inputHighlightColor: #111111;
+
+$loaderFillColor: $strongTransparentWhite;
+$loaderLineColor: $lightTextColor;
 
 /*--- Colored Backgrounds ---*/
 /* Dark tinted surfaces derived from the unified dark palette for colored messages. */
