@@ -29,18 +29,6 @@
     background: #323232 !important;
 }
 
-.ui.green.buttons .button,
-.ui.green.button {
-    background-color: #0e6623;
-    color: #cdcdcd;
-}
-
-.ui.green.buttons .button:hover,
-.ui.green.button:hover {
-    background-color: #0a6420;
-    color: #cdcdcd;
-}
-
 .ui.button {
     border: 1px solid #444;
     background: #101010 none;
@@ -56,25 +44,76 @@
     border: 1px solid #171717;
 }
 
-.ui.primary.buttons .button:not(.basic),
-.ui.primary.button:not(.basic) {
-    background-color: #1f6feb;
-    border-color: #1f6feb;
-    color: #ffffff;
+// Заливки цветных и basic-кнопок выводятся из единой акцентной палитры
+// dark/globals/site.variables.scss (по аналогии с label.overrides.scss):
+// - залитая кнопка затемняется к $pageBackground, чтобы не резать глаз на тёмном фоне;
+// - basic-кнопка высветляет акцент к белому и рисует полупрозрачную рамку.
+@mixin dark-accent-button($name, $tone, $fillWeight: 60%, $textColor: #e6e6e6) {
+    $bg: mix($tone, $pageBackground, $fillWeight);
+    $hover: mix($tone, $pageBackground, min($fillWeight + 10%, 92%));
+    $active: mix($tone, $pageBackground, max($fillWeight - 10%, 35%));
+    $basicText: mix($tone, #ffffff, 74%);
+    $basicHoverText: mix($tone, #ffffff, 58%);
+    $basicBorder: rgba($tone, 0.55);
+    $basicHoverBorder: rgba($tone, 0.8);
+
+    .ui.#{$name}.buttons .button:not(.basic):not(.inverted),
+    .ui.#{$name}.button:not(.basic):not(.inverted) {
+        background-color: $bg;
+        border-color: $bg;
+        color: $textColor;
+    }
+
+    .ui.#{$name}.buttons .button:not(.basic):not(.inverted):hover,
+    .ui.#{$name}.button:not(.basic):not(.inverted):hover {
+        background-color: $hover;
+        border-color: $hover;
+        color: $textColor;
+    }
+
+    .ui.#{$name}.buttons .button:not(.basic):not(.inverted):focus,
+    .ui.#{$name}.button:not(.basic):not(.inverted):focus,
+    .ui.#{$name}.buttons .button:not(.basic):not(.inverted):active,
+    .ui.#{$name}.button:not(.basic):not(.inverted):active,
+    .ui.#{$name}.buttons .active.button:not(.basic):not(.inverted),
+    .ui.#{$name}.active.button:not(.basic):not(.inverted) {
+        background-color: $active;
+        border-color: $active;
+        color: $textColor;
+    }
+
+    .ui.basic.#{$name}.buttons .button:not(.inverted),
+    .ui.basic.#{$name}.button:not(.inverted) {
+        border-color: transparent;
+        box-shadow: 0px 0px 0px 1px $basicBorder inset !important;
+        color: $basicText !important;
+    }
+
+    .ui.basic.#{$name}.buttons .button:not(.inverted):hover,
+    .ui.basic.#{$name}.button:not(.inverted):hover,
+    .ui.basic.#{$name}.buttons .button:not(.inverted):focus,
+    .ui.basic.#{$name}.button:not(.inverted):focus,
+    .ui.basic.#{$name}.buttons .button:not(.inverted):active,
+    .ui.basic.#{$name}.button:not(.inverted):active,
+    .ui.basic.#{$name}.buttons .active.button:not(.inverted),
+    .ui.basic.#{$name}.active.button:not(.inverted) {
+        border-color: transparent;
+        box-shadow: 0px 0px 0px 1px $basicHoverBorder inset !important;
+        color: $basicHoverText !important;
+    }
 }
 
-.ui.primary.buttons .button:not(.basic):hover,
-.ui.primary.button:not(.basic):hover {
-    background-color: #2980e8;
-    border-color: #2980e8;
-    color: #ffffff;
-}
-
-.ui.primary.buttons .button:not(.basic):focus,
-.ui.primary.button:not(.basic):focus,
-.ui.primary.buttons .button:not(.basic):active,
-.ui.primary.button:not(.basic):active {
-    background-color: #1a5fc9;
-    border-color: #1a5fc9;
-    color: #ffffff;
-}
+@include dark-accent-button("primary", $primaryColor, 62%);
+@include dark-accent-button("blue", $blue, 62%);
+@include dark-accent-button("green", $green, 58%);
+@include dark-accent-button("positive", $positiveColor, 58%);
+@include dark-accent-button("red", $red, 62%);
+@include dark-accent-button("negative", $negativeColor, 62%);
+@include dark-accent-button("orange", $orange, 60%);
+@include dark-accent-button("yellow", $yellow, 82%, #181818);
+@include dark-accent-button("olive", $olive, 58%);
+@include dark-accent-button("teal", $teal, 58%);
+@include dark-accent-button("violet", $violet, 62%);
+@include dark-accent-button("purple", $purple, 62%);
+@include dark-accent-button("pink", $pink, 62%);
+@include dark-accent-button("brown", $brown, 62%);

@@ -1,3 +1,57 @@
 /*******************************
     User Variable Overrides
 *******************************/
+$background: #1f1f1f;
+$color: rgba(255, 255, 255, 0.85);
+$border: $borderWidth solid rgba(255, 255, 255, 0.12);
+$rowBorder: 1px solid rgba(255, 255, 255, 0.08);
+$cellBorder: 1px solid rgba(255, 255, 255, 0.08);
+
+/* Table Header */
+$headerBackground: #262626;
+$headerColor: rgba(255, 255, 255, 0.9);
+$headerBorder: 1px solid rgba(255, 255, 255, 0.12);
+
+/* Table Footer */
+$footerBackground: #242424;
+$footerColor: rgba(255, 255, 255, 0.68);
+$footerBorder: 1px solid rgba(255, 255, 255, 0.12);
+
+/* Definition */
+$definitionPageBackground: $pageBackground;
+$definitionHeaderBackground: transparent;
+$definitionColumnBackground: rgba(255, 255, 255, 0.03);
+
+/* States */
+$positiveBackgroundHover: lighten($positiveBackgroundColor, 4%);
+$positiveColorHover: lighten($positiveColor, 5%);
+
+$negativeBackgroundHover: lighten($negativeBackgroundColor, 4%);
+$negativeColorHover: lighten($negativeColor, 5%);
+
+$errorBackgroundHover: lighten($errorBackgroundColor, 4%);
+$errorColorHover: lighten($errorColor, 5%);
+
+$warningBackgroundHover: lighten($warningBackgroundColor, 4%);
+$warningColorHover: lighten($warningColor, 5%);
+
+$activeBackgroundColor: rgba(255, 255, 255, 0.08);
+$activeBackgroundHover: rgba(255, 255, 255, 0.12);
+$activeColor: rgba(255, 255, 255, 0.95);
+$activeColorHover: #ffffff;
+
+/* Attached */
+$attachedBorder: $borderWidth solid rgba(255, 255, 255, 0.12);
+
+/* Variations */
+$stripedBackground: rgba(255, 255, 255, 0.025);
+$selectableBackground: rgba(255, 255, 255, 0.045);
+
+$sortableBorder: 1px solid rgba(255, 255, 255, 0.08);
+$sortableHoverBackground: rgba(255, 255, 255, 0.06);
+$sortableActiveBackground: rgba(255, 255, 255, 0.08);
+$sortableActiveHoverBackground: rgba(255, 255, 255, 0.1);
+
+$basicTableBorder: $borderWidth solid rgba(255, 255, 255, 0.12);
+$basicTableCellBorder: 1px solid rgba(255, 255, 255, 0.08);
+$basicTableStripedBackground: rgba(255, 255, 255, 0.025);

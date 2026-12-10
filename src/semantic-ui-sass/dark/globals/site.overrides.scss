@@ -18,7 +18,7 @@ textarea::selection {
     // Залипающий первый столбец таблицы перекрывает прокручиваемые ячейки —
     // ему нужен непрозрачный фон, совпадающий с фоном .ui.table тёмной темы.
     .lang-sticky-cell {
-        background: #343434;
+        background: #1f1f1f;
     }
     .lang-muted {
         color: rgba(255, 255, 255, 0.7);

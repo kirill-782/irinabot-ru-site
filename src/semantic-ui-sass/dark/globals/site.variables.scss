@@ -13,43 +13,169 @@ $borderColor: #4b4b4b50;
 $internalBorderColor: rgba(148, 148, 148, 0.233);
 
 /*-------------------
+     Site Colors
+--------------------*/
+
+/* Приглушённая, но читаемая на #1c1c1c акцентная палитра: подхватывается
+   иконками, заголовками, статистикой, меню, рамками сегментов/таблиц/карточек,
+   сообщениями, бейджами (label.overrides.scss) и кнопками (button.overrides.scss). */
+$red: #d44646;
+$orange: #dc7832;
+$yellow: #d6a628;
+$olive: #98b030;
+$green: #35a854;
+$teal: #28a39c;
+$blue: #3584cc;
+$violet: #8466d1;
+$purple: #a856c4;
+$pink: #d15294;
+$brown: #a8714d;
+
+$primaryColor: $blue;
+
+/*--- Colored Text ---*/
+$redTextColor: $red;
+$orangeTextColor: $orange;
+$yellowTextColor: $yellow;
+$oliveTextColor: $olive;
+$greenTextColor: $green;
+$tealTextColor: $teal;
+$blueTextColor: $blue;
+$violetTextColor: #9277e0;
+$purpleTextColor: $purple;
+$pinkTextColor: $pink;
+$brownTextColor: $brown;
+
+/*--- Colored Border ---*/
+$redBorderColor: $redTextColor;
+$orangeBorderColor: $orangeTextColor;
+$yellowBorderColor: $yellowTextColor;
+$oliveBorderColor: $oliveTextColor;
+$greenBorderColor: $greenTextColor;
+$tealBorderColor: $tealTextColor;
+$blueBorderColor: $blueTextColor;
+$violetBorderColor: $violetTextColor;
+$purpleBorderColor: $purpleTextColor;
+$pinkBorderColor: $pinkTextColor;
+$brownBorderColor: $brownTextColor;
+
+/*--- Colored Headers ---*/
+$redHeaderColor: $redTextColor;
+$orangeHeaderColor: $orangeTextColor;
+$yellowHeaderColor: $yellowTextColor;
+$oliveHeaderColor: $oliveTextColor;
+$greenHeaderColor: $greenTextColor;
+$tealHeaderColor: $tealTextColor;
+$blueHeaderColor: $blueTextColor;
+$violetHeaderColor: $violetTextColor;
+$purpleHeaderColor: $purpleTextColor;
+$pinkHeaderColor: $pinkTextColor;
+$brownHeaderColor: $brownTextColor;
+
+/*-------------------
     Emotive Colors
 --------------------*/
 
-/* Positive */
+/* Positive & Success */
 $positiveColor: $green;
-$positiveBackgroundColor: #9eb1a1;
-$positiveBorderColor: #a3c293;
-$positiveHeaderColor: #1a531b;
-$positiveTextColor: #2c662d;
+$positiveBackgroundColor: mix($green, #161616, 12%);
+$positiveBorderColor: rgba($green, 0.45);
+$positiveHeaderColor: mix($green, #ffffff, 62%);
+$positiveTextColor: mix($green, #e6e6e6, 55%);
 
-/* Negative */
+$successColor: $positiveColor;
+$successBackgroundColor: $positiveBackgroundColor;
+$successBorderColor: $positiveBorderColor;
+$successHeaderColor: $positiveHeaderColor;
+$successTextColor: $positiveTextColor;
+
+/* Negative & Error */
 $negativeColor: $red;
-$negativeBackgroundColor: #303030;
-$negativeBorderColor: #e0b4b4;
-$negativeHeaderColor: #912d2b;
-$negativeTextColor: #9f3a38;
+$negativeBackgroundColor: mix($red, #161616, 12%);
+$negativeBorderColor: rgba($red, 0.48);
+$negativeHeaderColor: mix($red, #ffffff, 62%);
+$negativeTextColor: mix($red, #e6e6e6, 55%);
 
-/* Info */
-$infoColor: #31ccec;
-$infoBackgroundColor: #2c4747;
-$infoBorderColor: #a9d5de;
-$infoHeaderColor: #0e566c;
-$infoTextColor: #276f86;
-
-/* Warning */
-$warningColor: #f2c037;
-$warningBackgroundColor: #ab9c7c;
-$warningBorderColor: #c9ba9b;
-$warningHeaderColor: #794b02;
-$warningTextColor: #573a08;
-
-/* Error */
-$errorBackgroundColor: $negativeBackgroundColor;
 $errorColor: $negativeColor;
+$errorBackgroundColor: $negativeBackgroundColor;
 $errorBorderColor: $negativeBorderColor;
 $errorHeaderColor: $negativeHeaderColor;
 $errorTextColor: $negativeTextColor;
+
+/* Info */
+$infoColor: $blue;
+$infoBackgroundColor: mix($blue, #161616, 12%);
+$infoBorderColor: rgba($blue, 0.45);
+$infoHeaderColor: mix($blue, #ffffff, 62%);
+$infoTextColor: mix($blue, #e6e6e6, 55%);
+
+/* Warning */
+$warningColor: $yellow;
+$warningBackgroundColor: mix($yellow, #161616, 12%);
+$warningBorderColor: rgba($yellow, 0.45);
+$warningHeaderColor: mix($yellow, #ffffff, 62%);
+$warningTextColor: mix($yellow, #e6e6e6, 55%);
+
+/*--- Color Interaction States (recomputed for dark palette) ---*/
+$primaryColorHover: lighten($primaryColor, 6%);
+$positiveColorHover: lighten($positiveColor, 6%);
+$negativeColorHover: lighten($negativeColor, 6%);
+$redHover: lighten($red, 6%);
+$orangeHover: lighten($orange, 6%);
+$yellowHover: lighten($yellow, 6%);
+$oliveHover: lighten($olive, 6%);
+$greenHover: lighten($green, 6%);
+$tealHover: lighten($teal, 6%);
+$blueHover: lighten($blue, 6%);
+$violetHover: lighten($violet, 6%);
+$purpleHover: lighten($purple, 6%);
+$pinkHover: lighten($pink, 6%);
+$brownHover: lighten($brown, 6%);
+
+$primaryColorFocus: lighten($primaryColor, 9%);
+$positiveColorFocus: lighten($positiveColor, 9%);
+$negativeColorFocus: lighten($negativeColor, 9%);
+$redFocus: lighten($red, 9%);
+$orangeFocus: lighten($orange, 9%);
+$yellowFocus: lighten($yellow, 9%);
+$oliveFocus: lighten($olive, 9%);
+$greenFocus: lighten($green, 9%);
+$tealFocus: lighten($teal, 9%);
+$blueFocus: lighten($blue, 9%);
+$violetFocus: lighten($violet, 9%);
+$purpleFocus: lighten($purple, 9%);
+$pinkFocus: lighten($pink, 9%);
+$brownFocus: lighten($brown, 9%);
+
+$primaryColorDown: darken($primaryColor, 7%);
+$positiveColorDown: darken($positiveColor, 7%);
+$negativeColorDown: darken($negativeColor, 7%);
+$redDown: darken($red, 7%);
+$orangeDown: darken($orange, 7%);
+$yellowDown: darken($yellow, 7%);
+$oliveDown: darken($olive, 7%);
+$greenDown: darken($green, 7%);
+$tealDown: darken($teal, 7%);
+$blueDown: darken($blue, 7%);
+$violetDown: darken($violet, 7%);
+$purpleDown: darken($purple, 7%);
+$pinkDown: darken($pink, 7%);
+$brownDown: darken($brown, 7%);
+
+$primaryColorActive: darken($primaryColor, 5%);
+$positiveColorActive: darken($positiveColor, 5%);
+$negativeColorActive: darken($negativeColor, 5%);
+$redActive: darken($red, 5%);
+$orangeActive: darken($orange, 5%);
+$yellowActive: darken($yellow, 5%);
+$oliveActive: darken($olive, 5%);
+$greenActive: darken($green, 5%);
+$tealActive: darken($teal, 5%);
+$blueActive: darken($blue, 5%);
+$violetActive: darken($violet, 5%);
+$purpleActive: darken($purple, 5%);
+$pinkActive: darken($pink, 5%);
+$brownActive: darken($brown, 5%);
 
 /*-------------------
      Neutral Text
@@ -86,20 +212,15 @@ $inputHighlightBackground: #aaaaaf;
 $inputHighlightColor: #111111;
 
 /*--- Colored Backgrounds ---*/
-/* Used only by colored messages. On the dark theme the default light tints
-   are replaced with a dark surface so the colored border/text stays readable.
-   red / orange / green / info / warning / success are additionally handled in
-   collections/message.overrides.scss. */
-$yellowBackground: #0c0c0c;
-$oliveBackground: #0c0c0c;
-$tealBackground: #0c0c0c;
-$blueBackground: #0c0c0c;
-$violetBackground: #0c0c0c;
-$purpleBackground: #0c0c0c;
-$pinkBackground: #0c0c0c;
-$brownBackground: #0c0c0c;
-
-/*--- Colored Text ---*/
-/* Default violet (#6435c9) is too dark to read on the dark surface; brighten it.
-   Also lifts the violet message border and basic violet buttons/labels. */
-$violetTextColor: #9277e0;
+/* Dark tinted surfaces derived from the unified dark palette for colored messages. */
+$redBackground: mix($red, #161616, 12%);
+$orangeBackground: mix($orange, #161616, 12%);
+$yellowBackground: mix($yellow, #161616, 12%);
+$oliveBackground: mix($olive, #161616, 12%);
+$greenBackground: mix($green, #161616, 12%);
+$tealBackground: mix($teal, #161616, 12%);
+$blueBackground: mix($blue, #161616, 12%);
+$violetBackground: mix($violet, #161616, 12%);
+$purpleBackground: mix($purple, #161616, 12%);
+$pinkBackground: mix($pink, #161616, 12%);
+$brownBackground: mix($brown, #161616, 12%);

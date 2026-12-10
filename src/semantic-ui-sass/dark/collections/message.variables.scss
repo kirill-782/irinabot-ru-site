@@ -1,3 +1,19 @@
 /*******************************
     User Variable Overrides
 *******************************/
+$background: #232323;
+$borderShadow: 0px 0px 0px $borderWidth rgba(255, 255, 255, 0.12) inset;
+$boxShadow: $borderShadow, $shadowShadow;
+$floatingBoxShadow: $borderShadow, 0px 4px 12px 0px rgba(0, 0, 0, 0.45);
+
+$redBoxShadow: 0px 0px 0px $borderWidth rgba($red, 0.48) inset, $shadowShadow;
+$orangeBoxShadow: 0px 0px 0px $borderWidth rgba($orange, 0.45) inset, $shadowShadow;
+$yellowBoxShadow: 0px 0px 0px $borderWidth rgba($yellow, 0.45) inset, $shadowShadow;
+$oliveBoxShadow: 0px 0px 0px $borderWidth rgba($olive, 0.45) inset, $shadowShadow;
+$greenBoxShadow: 0px 0px 0px $borderWidth rgba($green, 0.45) inset, $shadowShadow;
+$tealBoxShadow: 0px 0px 0px $borderWidth rgba($teal, 0.45) inset, $shadowShadow;
+$blueBoxShadow: 0px 0px 0px $borderWidth rgba($blue, 0.45) inset, $shadowShadow;
+$violetBoxShadow: 0px 0px 0px $borderWidth rgba($violet, 0.48) inset, $shadowShadow;
+$purpleBoxShadow: 0px 0px 0px $borderWidth rgba($purple, 0.48) inset, $shadowShadow;
+$pinkBoxShadow: 0px 0px 0px $borderWidth rgba($pink, 0.45) inset, $shadowShadow;
+$brownBoxShadow: 0px 0px 0px $borderWidth rgba($brown, 0.45) inset, $shadowShadow;

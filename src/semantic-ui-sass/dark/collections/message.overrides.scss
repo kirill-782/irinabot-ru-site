@@ -2,72 +2,43 @@
         Site Overrides
 *******************************/
 .ui.message {
-    color: #c5c5c5;
-    background: #0e0e0e;
+    color: $mutedTextColor;
     margin-bottom: 15px;
 }
 
-.ui.red.message .header,
-.ui.red.info.message .header {
-    color: #d62420;
+.ui.message .header {
+    color: $darkTextColor;
 }
 
-.ui.error.message,
-.ui.attached.error.message,
-.ui.red.message,
-.ui.red.message,
-.ui.red.info.message,
-.ui.attached.red.message,
-.ui.attached.red.message .ui.attached.red.info.message {
-    box-shadow: 0px 0px 0px 1px #d62420 inset, 0px 0px 0px 0px rgb(0 0 0 / 0%);
-    color: #ff201b;
-    background: #0c0c0c;
+// Единый мягкий цвет текста и заголовков для цветных сообщений из общей палитры
+$darkColoredMessages: (
+    red: $red,
+    orange: $orange,
+    yellow: $yellow,
+    olive: $olive,
+    green: $green,
+    teal: $teal,
+    blue: $blue,
+    violet: $violet,
+    purple: $purple,
+    pink: $pink,
+    brown: $brown,
+);
+
+@each $name, $tone in $darkColoredMessages {
+    .ui.#{$name}.message {
+        color: mix($tone, #e6e6e6, 55%);
+    }
+
+    .ui.#{$name}.message .header {
+        color: mix($tone, #ffffff, 62%);
+    }
 }
 
-.ui.info.message,
-.ui.attached.info.message {
-    box-shadow: 0px 0px 0px 1px #21adfb inset, 0px 0px 0px 0px rgb(0 0 0 / 0%);
-}
-
-.ui.info.message .header {
-    color: #1c8ca2;
-}
-
-.ui.info.message {
-    background-color: #0c0c0c;
-    color: #21adfb;
-}
-
-.ui.success.message,
-.ui.attached.success.message,
-.ui.green.message,
-.ui.attached.green.message {
-    background-color: #0c0c0c;
-    box-shadow: 0px 0px 0px 1px #339c34 inset, 0px 0px 0px 0px rgb(0 0 0 / 0%);
-}
-
-.ui.success.message,
-.ui.success.message .header,
-.ui.green.message,
-.ui.green.message .header {
-    color: #3dc03f;
-}
-
-.ui.warning.message,
-.ui.attached.warning.message {
-    background-color: #0c0c0c;
-    box-shadow: 0px 0px 0px 1px #cb9d4f inset, 0px 0px 0px 0px rgb(0 0 0 / 0%);
-    color: #cb9d4f;
-}
-
-.ui.warning.message .header {
-    color: #cb9d4f;
-}
-
-.ui.orange.message,
-.ui.attached.orange.message {
-    background-color: #0c0c0c;
-    color: #c9ba9b;
+// Всплывающие уведомления (@kokomi/react-semantic-toasts): лёгкая тень поверх контента
+// без перезаписи цветной внутренней рамки box-shadow.
+.ui-alerts .ui.message {
+    filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.45));
 }
 
 @media screen and (max-width: 768px) {
