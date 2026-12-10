@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@kokomi/react-semantic-toasts";
 import { Button, Icon, Label, Loader, Message, Modal, Table } from "semantic-ui-react";
 import { AppRuntimeSettingsContext } from "../../context";
@@ -13,6 +13,7 @@ import {
     getActivationInfo,
     subjectString,
 } from "../../utils/BanlistUtils";
+import { getGamePlatformLabel } from "../../utils/GamePlatforms";
 import { GetLanguageStaring } from "../../hooks/useLanguage";
 import UserIdLabel from "../AdminList/UserIdLabel";
 import BanlistActionText from "./BanlistActionText";
@@ -65,6 +66,8 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
 
     const { language } = useContext(AppRuntimeSettingsContext);
     const t = language.getString;
+    const tRef = useRef(t);
+    tRef.current = t;
 
     const [entry, setEntry] = useState<BanlistEntryOutWeb | null>(null);
     const [isLoading, setLoading] = useState(false);
@@ -84,7 +87,7 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
             .then((data) => setEntry(data))
             .catch((error) => {
                 if ((error as Error).message === "canceled") return;
-                setErrorMessage(convertErrorResponseToString(error));
+                setErrorMessage(convertErrorResponseToString(error, tRef.current));
             })
             .finally(() => {
                 if (!controller.signal.aborted) setLoading(false);
@@ -115,6 +118,9 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
     );
 
     const subject = entry?.subject;
+    const pvpgnRealmCode = subject?.matchPvpgnRealm || "";
+    const pvpgnRealmLabel = pvpgnRealmCode ? getGamePlatformLabel(pvpgnRealmCode, t) : "?";
+    const showRawPvpgnRealm = Boolean(pvpgnRealmCode) && pvpgnRealmLabel !== pvpgnRealmCode;
 
     const handleCopyLink = () => {
         if (!navigator.clipboard) return;
@@ -154,7 +160,7 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
                             </DetailRow>
 
                             <DetailRow label={t("banlistSubjectHeader")}>
-                                <code>{subjectString(subject)}</code>
+                                <code>{subjectString(subject, t)}</code>
                             </DetailRow>
 
                             {subject?.matchUserId && (
@@ -166,9 +172,12 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
 
                             {(subject?.matchPvpgnRealm || subject?.matchPvpgnName) && (
                                 <DetailRow label="PvPGN">
-                                    {(subject?.matchPvpgnRealm || "?") +
-                                        " / " +
-                                        (subject?.matchPvpgnName || "?")}
+                                    {pvpgnRealmLabel}
+                                    {showRawPvpgnRealm && (
+                                        <span style={MUTED_STYLE}> ({pvpgnRealmCode})</span>
+                                    )}
+                                    {" / "}
+                                    {subject?.matchPvpgnName || "?"}
                                 </DetailRow>
                             )}
 

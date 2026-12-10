@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { toast } from "@kokomi/react-semantic-toasts";
-import { RestContext } from "../context";
+import { AppRuntimeSettingsContext, RestContext } from "../context";
 import { HostPresetBnets, HostPresetSlots } from "../models/rest/HostPreset";
 import { ConfigProperty } from "../components/ConfigSettings/PropertyField";
 import { convertErrorResponseToString } from "../utils/ApiUtils";
@@ -24,6 +24,8 @@ function serializeValue(value: any): string | null {
 
 export function useConfigPreset(presetId: number | null, schema: ConfigProperty[]) {
     const { hostPresetApi } = useContext(RestContext);
+    const runtimeSettings = useContext(AppRuntimeSettingsContext);
+    const t = runtimeSettings?.language?.getString;
 
     const [values, setValues] = useState<Record<string, any>>({});
     const [slots, setSlots] = useState<HostPresetSlots>({});
@@ -55,13 +57,13 @@ export function useConfigPreset(presetId: number | null, schema: ConfigProperty[
                     if (e.message === "canceled") return;
                     toast({
                         title: "Ошибка загрузки пресета",
-                        description: convertErrorResponseToString(e),
+                        description: convertErrorResponseToString(e, t),
                         color: "red",
                     });
                 })
                 .finally(() => setIsLoading(false));
         },
-        [hostPresetApi, schema]
+        [hostPresetApi, schema, t]
     );
 
     useEffect(() => {
@@ -116,12 +118,12 @@ export function useConfigPreset(presetId: number | null, schema: ConfigProperty[
             .catch((e) => {
                 toast({
                     title: "Ошибка сохранения",
-                    description: convertErrorResponseToString(e),
+                    description: convertErrorResponseToString(e, t),
                     color: "red",
                 });
             })
             .finally(() => setIsSaving(false));
-    }, [presetId, hostPresetApi, values, slots, bnets]);
+    }, [presetId, hostPresetApi, values, slots, bnets, t]);
 
     const reset = useCallback(() => {
         if (presetId === null) return;

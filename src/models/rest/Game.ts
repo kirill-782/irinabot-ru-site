@@ -8,9 +8,11 @@ export interface BotInfoOutWeb {
 }
 
 export interface SlotOutPlayerWeb {
+    // id пользователя IrinaBot у игрока с коннектора, 0 — игрок с сервера
     id?: number;
     name?: string;
-    realm?: string;
+    // Код платформы игрока с сервера (GamePlatformCode); у игрока с коннектора поля нет
+    realm?: string | null;
 }
 
 export interface SlotOutWeb {

@@ -1,7 +1,9 @@
-import React, { useContext } from "react";
+import React, { useContext, useMemo } from "react";
 import { Divider, Form } from "semantic-ui-react";
 import { AppRuntimeSettingsContext } from "../../context";
 import { UseBanlistSubjectResult } from "../../hooks/useBanlistSubject";
+import { useGamePlatforms } from "../../hooks/useGamePlatforms";
+import { buildGamePlatformOptions, isKnownGamePlatform } from "../../utils/GamePlatforms";
 
 interface BanlistSubjectFieldsProps {
     subject: UseBanlistSubjectResult;
@@ -19,6 +21,18 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
 
     const { language } = useContext(AppRuntimeSettingsContext);
     const t = language.getString;
+    const platforms = useGamePlatforms();
+
+    const realmOptions = useMemo(
+        () => buildGamePlatformOptions(platforms, t, subject.pvpgnRealm),
+        [platforms, t, subject.pvpgnRealm]
+    );
+
+    const pvpgnDisabled = Boolean(disabled) || subject.subjectMode !== "pvpgn";
+    const isLegacyRealm =
+        subject.subjectMode === "pvpgn" &&
+        Boolean(subject.pvpgnRealm.trim()) &&
+        !isKnownGamePlatform(subject.pvpgnRealm, platforms);
 
     return (
         <>
@@ -47,11 +61,14 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
                     placeholder="u-8f2a-9001"
                     value={subject.userId}
                 />
-                <Form.Input
-                    disabled={disabled || subject.subjectMode !== "pvpgn"}
+                <Form.Dropdown
+                    disabled={pvpgnDisabled}
+                    error={isLegacyRealm}
                     label="pvpgnRealm"
-                    onChange={(_, data) => subject.setPvpgnRealm(data.value)}
-                    placeholder="EU, RU..."
+                    onChange={(_, data) => subject.setPvpgnRealm(String(data.value ?? ""))}
+                    options={realmOptions}
+                    placeholder={t("gamePlatformPlaceholder")}
+                    selection
                     value={subject.pvpgnRealm}
                 />
                 <Form.Input
