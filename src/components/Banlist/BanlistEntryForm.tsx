@@ -386,182 +386,190 @@ function BanlistEntryForm(props: BanlistEntryFormProps) {
                 </Segment>
             )}
 
-            <Segment>
-                <Header as="h4">
-                    {t("banlistSubjectHeader")}
-                    <Header.Subheader>
-                        <Markdown light>{t("banlistEntryFormSubjectHint")}</Markdown>
-                    </Header.Subheader>
-                </Header>
+            <div className="form-columns">
+                <div className="form-column">
+                    <Segment>
+                        <Header as="h4">
+                            {t("banlistSubjectHeader")}
+                            <Header.Subheader>
+                                <Markdown light>{t("banlistEntryFormSubjectHint")}</Markdown>
+                            </Header.Subheader>
+                        </Header>
 
-                <Form>
-                    <BanlistSubjectFields disabled={isEdit} subject={subject} />
-                </Form>
-            </Segment>
+                        <Form>
+                            <BanlistSubjectFields disabled={isEdit} subject={subject} />
+                        </Form>
+                    </Segment>
 
-            {isEdit && (
-                <Segment>
-                    <Header as="h4">
-                        {t("banlistEntryFormIssuerHeader")}
-                        <Header.Subheader>{t("banlistEntryFormIssuerHint")}</Header.Subheader>
-                    </Header>
-                    <p>
-                        {entry?.issuedByTechnicalAccount
-                            ? t("banlistEntryFormIssuerTechnical")
-                            : entry?.issuedByUserId
-                            ? t("banlistEntryFormIssuerUser", { userId: entry.issuedByUserId })
-                            : t("banlistEntryFormIssuerUnknown")}
-                    </p>
-                    <Form>
-                        <Form.Checkbox
-                            checked={replaceIssuer}
-                            label={t("banlistEntryFormReplaceIssuer")}
-                            onChange={(_, data) => setReplaceIssuer(!!data.checked)}
-                        />
-                        {replaceIssuer && (
-                            <Message info size="tiny">
-                                {t("banlistEntryFormReplaceIssuerHint")}
-                            </Message>
-                        )}
-                    </Form>
-                </Segment>
-            )}
+                    <Segment>
+                        <Header as="h4">{t("banlistActionHeader")}</Header>
+                        <Form>
+                            <Form.Group inline>
+                                {BANLIST_ACTIONS.map((value) => (
+                                    <Form.Radio
+                                        checked={action === value}
+                                        key={value}
+                                        label={actionLongLabel(t, value)}
+                                        name="action"
+                                        onChange={() => setAction(value)}
+                                    />
+                                ))}
+                            </Form.Group>
 
-            <Segment>
-                <Header as="h4">{t("banlistActionHeader")}</Header>
-                <Form>
-                    <Form.Group inline>
-                        {BANLIST_ACTIONS.map((value) => (
-                            <Form.Radio
-                                checked={action === value}
-                                key={value}
-                                label={actionLongLabel(t, value)}
-                                name="action"
-                                onChange={() => setAction(value)}
+                            <Form.TextArea
+                                label={t("banlistReasonHeader")}
+                                onChange={(_, data) => setReason(String(data.value || ""))}
+                                placeholder={t("banlistEntryFormReasonPlaceholder")}
+                                rows={3}
+                                value={reason}
                             />
-                        ))}
-                    </Form.Group>
-
-                    <Form.Group widths="equal">
-                        <Form.TextArea
-                            label={t("banlistReasonHeader")}
-                            onChange={(_, data) => setReason(String(data.value || ""))}
-                            placeholder={t("banlistEntryFormReasonPlaceholder")}
-                            rows={3}
-                            value={reason}
-                        />
-                        {restrictEntryTags ? (
-                            <Form.Dropdown
-                                clearable
-                                label={t("banlistEntryFormTagLabel")}
-                                noResultsMessage={t("banlistEntryFormTagNoTemplateTags")}
-                                onChange={(_, data) => setTag(String(data.value ?? ""))}
-                                options={templateTagOptions}
-                                placeholder={t("banlistEntryFormTagRestrictedPlaceholder")}
-                                selection
-                                value={tag}
-                            />
-                        ) : (
-                            <Form.Input
-                                label={t("banlistEntryFormTagLabel")}
-                                onChange={(_, data) => setTag(data.value)}
-                                placeholder="cheat, spam..."
-                                value={tag}
-                            />
-                        )}
-                    </Form.Group>
-                </Form>
-            </Segment>
-
-            <Segment>
-                <Header as="h4">
-                    {t("banlistEntryFormExpireHeader")}
-                    <Header.Subheader>
-                        <Markdown light>{t("banlistEntryFormExpireHint")}</Markdown>
-                    </Header.Subheader>
-                </Header>
-                <Form>
-                    <Form.Field>
-                        <Form.Radio
-                            checked={expireMode === "forever"}
-                            label={t("banlistDurationForever")}
-                            name="expireMode"
-                            onChange={() => setExpireMode("forever")}
-                        />
-                    </Form.Field>
-                    <Form.Field>
-                        <Form.Radio
-                            checked={expireMode === "date"}
-                            label={t("banlistEntryFormExpireDate")}
-                            name="expireMode"
-                            onChange={() => setExpireMode("date")}
-                        />
-                        {expireMode === "date" && (
-                            <div className="indent">
-                                <Form.Input
-                                    onChange={(_, data) => setExpireAt(data.value)}
-                                    type="datetime-local"
-                                    value={expireAt}
+                            {restrictEntryTags ? (
+                                <Form.Dropdown
+                                    clearable
+                                    label={t("banlistEntryFormTagLabel")}
+                                    noResultsMessage={t("banlistEntryFormTagNoTemplateTags")}
+                                    onChange={(_, data) => setTag(String(data.value ?? ""))}
+                                    options={templateTagOptions}
+                                    placeholder={t("banlistEntryFormTagRestrictedPlaceholder")}
+                                    selection
+                                    value={tag}
                                 />
-                            </div>
-                        )}
-                    </Form.Field>
-                </Form>
-            </Segment>
+                            ) : (
+                                <Form.Input
+                                    label={t("banlistEntryFormTagLabel")}
+                                    onChange={(_, data) => setTag(data.value)}
+                                    placeholder="cheat, spam..."
+                                    value={tag}
+                                />
+                            )}
+                        </Form>
+                    </Segment>
+                </div>
 
-            <Segment>
-                <Header as="h4">
-                    {t("banlistEntryFormMatchHeader")}
-                    <Header.Subheader>
-                        <Markdown light>{t("banlistEntryFormMatchHint")}</Markdown>
-                    </Header.Subheader>
-                </Header>
-                <Form>
-                    <Form.Field>
-                        <Form.Checkbox
-                            checked={matchByIpCidr}
-                            label={t("banlistEntryFormMatchByIp")}
-                            onChange={(_, data) => setMatchByIpCidr(!!data.checked)}
-                        />
-                    </Form.Field>
-                    <Form.Field>
-                        <Form.Checkbox
-                            checked={matchByHardwareId}
-                            label={t("banlistEntryFormMatchByHardwareId")}
-                            onChange={(_, data) => setMatchByHardwareId(!!data.checked)}
-                        />
-                    </Form.Field>
-                </Form>
-            </Segment>
+                <div className="form-column">
+                    <Segment>
+                        <Header as="h4">
+                            {t("banlistEntryFormExpireHeader")}
+                            <Header.Subheader>
+                                <Markdown light>{t("banlistEntryFormExpireHint")}</Markdown>
+                            </Header.Subheader>
+                        </Header>
+                        <Form>
+                            <Form.Field>
+                                <Form.Radio
+                                    checked={expireMode === "forever"}
+                                    label={t("banlistDurationForever")}
+                                    name="expireMode"
+                                    onChange={() => setExpireMode("forever")}
+                                />
+                            </Form.Field>
+                            <Form.Field>
+                                <Form.Radio
+                                    checked={expireMode === "date"}
+                                    label={t("banlistEntryFormExpireDate")}
+                                    name="expireMode"
+                                    onChange={() => setExpireMode("date")}
+                                />
+                                {expireMode === "date" && (
+                                    <div className="indent">
+                                        <Form.Input
+                                            onChange={(_, data) => setExpireAt(data.value)}
+                                            type="datetime-local"
+                                            value={expireAt}
+                                        />
+                                    </div>
+                                )}
+                            </Form.Field>
+                        </Form>
+                    </Segment>
 
-            <Segment>
-                <Header as="h4">
-                    {t("banlistEntryFormDeferredHeader")}
-                    <Header.Subheader>
-                        <Markdown light>{t("banlistEntryFormDeferredHint")}</Markdown>
-                    </Header.Subheader>
-                </Header>
-                <Form>
-                    <Form.Field>
-                        <Form.Checkbox
-                            checked={deferredEnabled}
-                            label={t("banlistEntryFormDeferredEnable")}
-                            onChange={(_, data) => setDeferredEnabled(!!data.checked)}
-                        />
-                    </Form.Field>
-                    {deferredEnabled && (
-                        <BanlistDurationField
-                            className="indent"
-                            isoPlaceholder="PT1H, P1D..."
-                            onUnitChange={setDeferredUnit}
-                            onValueChange={setDeferredValue}
-                            options={deferredUnitOptions}
-                            unit={deferredUnit}
-                            value={deferredValue}
-                        />
+                    <Segment>
+                        <Header as="h4">
+                            {t("banlistEntryFormDeferredHeader")}
+                            <Header.Subheader>
+                                <Markdown light>{t("banlistEntryFormDeferredHint")}</Markdown>
+                            </Header.Subheader>
+                        </Header>
+                        <Form>
+                            <Form.Field>
+                                <Form.Checkbox
+                                    checked={deferredEnabled}
+                                    label={t("banlistEntryFormDeferredEnable")}
+                                    onChange={(_, data) => setDeferredEnabled(!!data.checked)}
+                                />
+                            </Form.Field>
+                            {deferredEnabled && (
+                                <BanlistDurationField
+                                    className="indent"
+                                    isoPlaceholder="PT1H, P1D..."
+                                    onUnitChange={setDeferredUnit}
+                                    onValueChange={setDeferredValue}
+                                    options={deferredUnitOptions}
+                                    unit={deferredUnit}
+                                    value={deferredValue}
+                                />
+                            )}
+                        </Form>
+                    </Segment>
+
+                    <Segment>
+                        <Header as="h4">
+                            {t("banlistEntryFormMatchHeader")}
+                            <Header.Subheader>
+                                <Markdown light>{t("banlistEntryFormMatchHint")}</Markdown>
+                            </Header.Subheader>
+                        </Header>
+                        <Form>
+                            <Form.Field>
+                                <Form.Checkbox
+                                    checked={matchByIpCidr}
+                                    label={t("banlistEntryFormMatchByIp")}
+                                    onChange={(_, data) => setMatchByIpCidr(!!data.checked)}
+                                />
+                            </Form.Field>
+                            <Form.Field>
+                                <Form.Checkbox
+                                    checked={matchByHardwareId}
+                                    label={t("banlistEntryFormMatchByHardwareId")}
+                                    onChange={(_, data) => setMatchByHardwareId(!!data.checked)}
+                                />
+                            </Form.Field>
+                        </Form>
+                    </Segment>
+
+                    {isEdit && (
+                        <Segment>
+                            <Header as="h4">
+                                {t("banlistEntryFormIssuerHeader")}
+                                <Header.Subheader>
+                                    {t("banlistEntryFormIssuerHint")}
+                                </Header.Subheader>
+                            </Header>
+                            <p>
+                                {entry?.issuedByTechnicalAccount
+                                    ? t("banlistEntryFormIssuerTechnical")
+                                    : entry?.issuedByUserId
+                                    ? t("banlistEntryFormIssuerUser", {
+                                          userId: entry.issuedByUserId,
+                                      })
+                                    : t("banlistEntryFormIssuerUnknown")}
+                            </p>
+                            <Form>
+                                <Form.Checkbox
+                                    checked={replaceIssuer}
+                                    label={t("banlistEntryFormReplaceIssuer")}
+                                    onChange={(_, data) => setReplaceIssuer(!!data.checked)}
+                                />
+                                {replaceIssuer && (
+                                    <Message info size="tiny">
+                                        {t("banlistEntryFormReplaceIssuerHint")}
+                                    </Message>
+                                )}
+                            </Form>
+                        </Segment>
                     )}
-                </Form>
-            </Segment>
+                </div>
+            </div>
         </div>
     );
 }

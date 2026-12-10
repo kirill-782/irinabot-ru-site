@@ -20,6 +20,34 @@
         margin-top: 0.5rem;
     }
 
+    .form-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+        margin-top: 1rem;
+
+        @media (max-width: 991px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 0;
+
+        > .ui.segment {
+            margin: 0;
+        }
+    }
+
+    .ui.form .inline.fields {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+
     // Отключённые поля Semantic гасит прозрачностью сразу на двух уровнях
     // (.field и вложенный .ui.input — 0.45 × 0.45 ≈ 0.2), из-за чего на светлой
     // теме значение (неизменяемый userId / pvpgn) почти не читается. Не гасим

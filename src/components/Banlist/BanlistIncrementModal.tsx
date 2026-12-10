@@ -109,7 +109,7 @@ function BanlistIncrementModal(props: BanlistIncrementModalProps) {
 
                         <Header as="h4">{t("banlistSubjectHeader")}</Header>
 
-                        <BanlistSubjectFields radioName="incrementSubjectMode" subject={subject} />
+                        <BanlistSubjectFields subject={subject} />
                     </Form>
                 )}
 
