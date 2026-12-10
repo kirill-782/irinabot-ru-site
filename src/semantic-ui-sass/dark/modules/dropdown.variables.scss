@@ -1,3 +1,7 @@
 /*******************************
     User Variable Overrides
 *******************************/
+$selectionBorderColor: rgba(255, 255, 255, 0.16);
+$selectionHoverBorderColor: rgba(255, 255, 255, 0.28);
+$defaultTextColor: $inputPlaceholderColor;
+$defaultTextFocusColor: $inputPlaceholderFocusColor;

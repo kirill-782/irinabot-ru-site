@@ -1,4 +1,15 @@
 /*******************************
     User Variable Overrides
 *******************************/
-$background: #3d3d3d;
+$background: $pageBackground;
+$border: 1px solid rgba(255, 255, 255, 0.12);
+$boxShadow: 0px 1px 2px 0 rgba(0, 0, 0, 0.35);
+
+$attachedBorder: 1px solid rgba(255, 255, 255, 0.12);
+
+$placeholderBackground: #171717;
+$placeholderBorderColor: rgba(255, 255, 255, 0.12);
+$placeholderBoxShadow: none;
+
+$secondaryBackground: #242424;
+$tertiaryBackground: #2c2c2c;

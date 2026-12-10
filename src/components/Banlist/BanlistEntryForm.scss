@@ -23,10 +23,12 @@
     // Отключённые поля Semantic гасит прозрачностью сразу на двух уровнях
     // (.field и вложенный .ui.input — 0.45 × 0.45 ≈ 0.2), из-за чего на светлой
     // теме значение (неизменяемый userId / pvpgn) почти не читается. Не гасим
-    // прозрачностью — показываем приглушённым, но видимым цветом.
+    // прозрачностью — показываем приглушённым, но видимым цветом и единым фоном
+    // для input и dropdown.
     .ui.form .disabled.field,
     .ui.form .disabled.field > label,
     .ui.disabled.input,
+    .ui.disabled.dropdown,
     .ui.disabled.checkbox label,
     .ui.checkbox input[disabled] ~ label {
         opacity: 1;
@@ -38,12 +40,37 @@
         color: var(--muted-text-color);
     }
 
-    // значение отключённого инпута: приглушённое, но читаемое
+    // значение отключённого инпута и выпадашки: приглушённое, но читаемое
     // (-webkit-text-fill-color нужен, иначе WebKit подменяет цвет disabled-инпута)
     .ui.disabled.input > input,
     .ui.disabled.input input,
-    .ui.form .field input:disabled {
+    .ui.form .field input:disabled,
+    .ui.disabled.dropdown,
+    .ui.disabled.dropdown > .text:not(.default) {
         color: var(--muted-text-color);
         -webkit-text-fill-color: var(--muted-text-color);
+    }
+
+    .ui.disabled.input > input,
+    .ui.form .field input:disabled,
+    .ui.disabled.selection.dropdown {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+}
+
+html.dark .banlist-entry-form {
+    .ui.disabled.input > input,
+    .ui.form .field input:disabled,
+    .ui.disabled.selection.dropdown {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .ui.disabled.input > input::placeholder,
+    .ui.form .field input:disabled::placeholder,
+    .ui.disabled.selection.dropdown > .default.text {
+        color: rgba(255, 255, 255, 0.26);
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.26);
     }
 }

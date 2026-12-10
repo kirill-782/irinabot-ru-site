@@ -1,16 +1,52 @@
 /*******************************
          Site Overrides
 *******************************/
-.ui.checkbox input:not([type="radio"]):indeterminate:focus ~ .box:after,
-.ui.checkbox input:not([type="radio"]):indeterminate:focus ~ label:after,
-.ui.checkbox input:checked:focus ~ .box:after,
-.ui.checkbox input:checked:focus ~ label:after {
-    color: #000;
+/* Standard checkbox (non-radio / non-toggle / non-slider) */
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) label:before {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
 }
 
-.ui.checkbox input:checked ~ .box:after,
-.ui.checkbox input:checked ~ label:after {
-    color: #000;
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) .box:hover::before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) label:hover::before {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:focus ~ .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:focus ~ label:before {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 2px rgba(120, 180, 255, 0.6);
+}
+
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked ~ .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked ~ label:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate ~ .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate ~ label:before {
+    background: #1f6feb;
+    border-color: #1f6feb;
+}
+
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked:focus ~ .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked:focus ~ label:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate:focus ~ .box:before,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate:focus ~ label:before {
+    background: #2980e8;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(120, 180, 255, 0.6);
+}
+
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked ~ .box:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked ~ label:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked:focus ~ .box:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:checked:focus ~ label:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate ~ .box:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate ~ label:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate:focus ~ .box:after,
+.ui.checkbox:not(.radio):not(.toggle):not(.slider) input:indeterminate:focus ~ label:after {
+    color: #ffffff;
 }
 
 /* Radio checkbox */

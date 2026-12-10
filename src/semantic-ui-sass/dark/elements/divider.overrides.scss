@@ -1,3 +1,18 @@
 /*******************************
          Site Overrides
 *******************************/
+.ui.horizontal.divider:before,
+.ui.horizontal.divider:after {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));
+    background-size: 100% 1px;
+}
+
+@media only screen and (max-width: ($tabletBreakpoint - 1px)) {
+    .ui.stackable.grid .ui.vertical.divider:before,
+    .ui.grid .stackable.row .ui.vertical.divider:before,
+    .ui.stackable.grid .ui.vertical.divider:after,
+    .ui.grid .stackable.row .ui.vertical.divider:after {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));
+        background-size: 100% 1px;
+    }
+}
