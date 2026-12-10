@@ -80,7 +80,7 @@ function BanlistIncrementModal(props: BanlistIncrementModalProps) {
             // запись могла быть создана/обновлена — обновляем список под модалкой
             await onSuccess?.();
         } catch (error) {
-            setErrorMessage(convertErrorResponseToString(error));
+            setErrorMessage(convertErrorResponseToString(error, t));
         } finally {
             setSubmitting(false);
         }
@@ -142,7 +142,7 @@ function BanlistIncrementModal(props: BanlistIncrementModalProps) {
                             <Message positive>
                                 <Icon name="gavel" />
                                 {t("banlistIncrementTriggered", {
-                                    subject: subjectString(result.createdEntry.subject),
+                                    subject: subjectString(result.createdEntry.subject, t),
                                 })}
                             </Message>
                         ) : result.action === "NOTIFY" ? (

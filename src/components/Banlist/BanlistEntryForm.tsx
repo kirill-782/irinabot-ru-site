@@ -279,7 +279,7 @@ function BanlistEntryForm(props: BanlistEntryFormProps) {
                 toast({ title: t("banlistEntryCreatedToast"), type: "success" });
             }
         } catch (error) {
-            setErrorMessage(convertErrorResponseToString(error));
+            setErrorMessage(convertErrorResponseToString(error, t));
             return;
         } finally {
             // сбрасываем до onSuccess: после него родитель размонтирует форму

@@ -1861,6 +1861,19 @@ export const LanguageData = {
     adminListAppAdminClearBatchButton: "Очистить batch",
     adminListAppAdminInvalidListId: "Некорректный id списка",
     adminListAppAdminNoAccumulatedChanges: "Нет накопленных изменений",
+
+    // --- Game platforms (словарь game_platform) ---
+    gamePlatformSelfPlatform: "IrInA (своя платформа)",
+    gamePlatformOther: "Другая платформа",
+    gamePlatformPlaceholder: "Выберите платформу",
+    gamePlatformLegacyOption: "{value} (устаревшее значение)",
+    hostPresetBnetsLegacyRealmWarning: "Устаревшее значение «{realm}» — выберите платформу из списка",
+
+    // --- API ProblemDetail (RFC 7807) errors ---
+    apiErrorUnknownPvpgnRealm: "Неизвестная платформа PvPGN: «{realm}». Выберите платформу из списка.",
+    apiErrorUnknownPvpgnRealmEmpty: "Не указана платформа PvPGN. Выберите платформу из списка.",
+    apiErrorUnknownRealmTag: "Неизвестный код платформы «{realm}» в аккаунтах Battle.net. Выберите платформу из списка.",
+    apiErrorUnknownRealmTagEmpty: "Не указан код платформы в аккаунтах Battle.net. Выберите платформу из списка.",
 } as const;
 
 export default LanguageData;

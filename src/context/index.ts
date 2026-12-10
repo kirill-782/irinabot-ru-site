@@ -182,6 +182,9 @@ interface CacheContextType {
 
     cachedVersions: string[];
     cacheVersions: () => void;
+
+    cachedGamePlatforms: string[];
+    cacheGamePlatforms: () => void;
 }
 
 type CacheConnectorId = {

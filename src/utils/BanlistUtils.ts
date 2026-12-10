@@ -7,6 +7,7 @@ import {
     BanlistSubjectOutWeb,
     BanlistViolationTemplateOutWeb,
 } from "../models/rest/Banlist";
+import { getGamePlatformLabel } from "./GamePlatforms";
 
 const BANLIST_ACTION_LONG_LABEL_KEY: Record<BanlistAction, LanguageRepositoryKeys> = {
     NONE: "banlistActionNone",
@@ -225,12 +226,12 @@ export function getActivationInfo(entry: BanlistEntryOutWeb): BanlistActivationI
     return { status: "pending", deferredSeconds, triggeredAt: null };
 }
 
-export function subjectString(subject?: BanlistSubjectOutWeb | null): string {
+export function subjectString(subject?: BanlistSubjectOutWeb | null, t?: GetLanguageStaring): string {
     if (!subject) return "—";
 
     if (subject.matchUserId) return `userId: ${subject.matchUserId}`;
     if (subject.matchPvpgnRealm || subject.matchPvpgnName) {
-        const realm = subject.matchPvpgnRealm || "?";
+        const realm = subject.matchPvpgnRealm ? getGamePlatformLabel(subject.matchPvpgnRealm, t) : "?";
         const name = subject.matchPvpgnName || "?";
         return `${realm} / ${name}`;
     }

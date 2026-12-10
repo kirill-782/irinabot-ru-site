@@ -210,7 +210,7 @@ function BanlistStatsTab({
             itemId,
             () => banlistApi.deleteTemplateStats(banlistId, templateId, itemId),
             {
-                confirm: t("banlistStatsResetConfirm", { subject: subjectString(item.subject) }),
+                confirm: t("banlistStatsResetConfirm", { subject: subjectString(item.subject, t) }),
                 success: t("banlistStatsResetToast"),
                 error: t("banlistStatsResetFailedToast"),
                 onSuccess: reload,
@@ -274,7 +274,7 @@ function BanlistStatsTab({
                                 return (
                                     <Table.Row key={item.id}>
                                         <Table.Cell>
-                                            <code>{subjectString(item.subject)}</code>
+                                            <code>{subjectString(item.subject, t)}</code>
                                         </Table.Cell>
                                         <Table.Cell textAlign="right">
                                             <Label circular>{violations}</Label>
@@ -367,7 +367,7 @@ function BanlistStatsTab({
                 <Modal.Content>
                     {editing && (
                         <p>
-                            <code>{subjectString(editing.subject)}</code>
+                            <code>{subjectString(editing.subject, t)}</code>
                         </p>
                     )}
                     <Form>

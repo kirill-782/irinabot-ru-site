@@ -2,9 +2,9 @@ import { Table } from "semantic-ui-react";
 import { memo, useContext, useMemo } from "react";
 import { GameListGame } from "../../models/websocket/ServerGameList";
 import {
+    getRealmCategoryName,
     OnlineStatsRow,
-    realmCategoryToRealmName,
-    realmToCategory,
+    resolveRealmCategory,
     statsRowComparator,
 } from "../../config/PvpGNConfig";
 import React from "react";
@@ -50,7 +50,9 @@ function OnlineStats({ gameList }: OnlineStatsProps) {
 
                 playersCount++;
 
-                if (!realmToCategory[player.realm])
+                const realmCategory = resolveRealmCategory(player.realm);
+
+                if (!realmCategory)
                     appendToStats({
                         categoryType: "other",
                         categoryArgument: "",
@@ -60,7 +62,7 @@ function OnlineStats({ gameList }: OnlineStatsProps) {
                 else
                     appendToStats({
                         categoryType: "realm",
-                        categoryArgument: realmToCategory[player.realm],
+                        categoryArgument: realmCategory,
                         lobbyCount: 0,
                         playersCount: 1,
                     });
@@ -109,7 +111,9 @@ function OnlineStats({ gameList }: OnlineStatsProps) {
                             rowString = t("onlineStatsCategoryTypePatch", { patch: gameStatsRow.categoryArgument });
                             break;
                         case "realm":
-                            rowString = t("onlineStatsCategoryTypeRealm", { realm: realmCategoryToRealmName[gameStatsRow.categoryArgument] });
+                            rowString = t("onlineStatsCategoryTypeRealm", {
+                                realm: getRealmCategoryName(gameStatsRow.categoryArgument, t),
+                            });
                             break;
                         case "started":
                             rowString = lang.onlineStatsCategoryTypeStarted;

@@ -45,6 +45,21 @@ export class GameService {
         return response.data;
     };
 
+    // Справочник допустимых кодов платформ (GET /v1/game-platforms, openApi.yml §GamePlatformController).
+    public getGamePlatforms = async (options?: RequestOptions) => {
+        let request: AxiosRequestConfig = {
+            ...this.defaultConfig,
+            url: "/v1/game-platforms",
+            method: "GET",
+        };
+
+        request = this.appendOptions(request, options);
+
+        const response = await Axios.request<string[]>(request);
+
+        return response.data;
+    };
+
     // axios 0.x сериализует массив как gameVersions[]=…, и Tomcat отвечает на такой запрос 400.
     // API ждёт повторяющийся ключ: gameVersions=a&gameVersions=b.
     private toQueryParams(filters: GameListFilters = {}) {

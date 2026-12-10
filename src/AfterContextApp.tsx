@@ -2,6 +2,7 @@ import { CacheContext, RestContext, WebsocketContext } from "./context";
 import { useApiAuth } from "./hooks/useApiAuth";
 import { useCategoriesCache } from "./hooks/useCategoriesCache";
 import { useConnectorIdCache } from "./hooks/useConnectorIdCache";
+import { useGamePlatformsCache } from "./hooks/useGamePlatformsCache";
 import { useVersionsCache } from "./hooks/useVersionsCache";
 import React, { useContext, useEffect, useState } from "react";
 import { DEFAULT_CONFIG } from "./config/ApiConfig";
@@ -62,6 +63,8 @@ function AfterContextApp(props) {
 
     const [cachedVersions, cacheVersions] = useVersionsCache(mapsApi);
 
+    const [cachedGamePlatforms, cacheGamePlatforms] = useGamePlatformsCache(gameApi);
+
     return (
         <RestContext.Provider
             value={{
@@ -88,6 +91,8 @@ function AfterContextApp(props) {
                     cacheCategories,
                     cachedVersions,
                     cacheVersions,
+                    cachedGamePlatforms,
+                    cacheGamePlatforms,
                 }}
             >
                 {props.children}

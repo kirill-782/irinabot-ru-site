@@ -19,13 +19,21 @@ export const restGameToGameListGame = (game: GameListItemOutWeb): GameListGame =
     // Сокет не присылает закрытые слоты, а пустой слот передаёт игроком с пустым ником.
     const players: GameListPlayer[] = (game.slots || [])
         .filter((slot) => slot.status !== SLOT_STATUS_CLOSED)
-        .map((slot) => ({
-            // null при скрытых цветах слотов: неизвестный цвет отрисуется без цветового класса
-            colour: slot.color ?? -1,
-            name: slot.player?.name || "",
-            realm: slot.player?.realm || "",
-            comment: "",
-        }));
+        .map((slot) => {
+            const name = slot.player?.name || "";
+            const rawRealm = slot.player?.realm?.trim() || "";
+            // В новом контракте REST у игрока с коннектора (id > 0) поля slot.player.realm нет,
+            // у игрока с сервера (id == 0) приходит код из словаря game_platform.
+            const realm = name && !rawRealm ? "connector" : rawRealm;
+
+            return {
+                // null при скрытых цветах слотов: неизвестный цвет отрисуется без цветового класса
+                colour: slot.color ?? -1,
+                name,
+                realm,
+                comment: "",
+            };
+        });
 
     return {
         name: game.name || "",

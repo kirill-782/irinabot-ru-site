@@ -1,5 +1,5 @@
 import { useCallback, useContext, useState } from "react";
-import { RestContext } from "../context";
+import { AppRuntimeSettingsContext, RestContext } from "../context";
 import { BanlistCheckResultOutWeb } from "../models/rest/Banlist";
 import { convertErrorResponseToString } from "../utils/ApiUtils";
 
@@ -20,6 +20,8 @@ interface UseBanlistCheckResult {
 
 export const useBanlistCheck = (banlistId: number): UseBanlistCheckResult => {
     const { banlistApi } = useContext(RestContext);
+    const runtimeSettings = useContext(AppRuntimeSettingsContext);
+    const t = runtimeSettings?.language?.getString;
     const [result, setResult] = useState<BanlistCheckResultOutWeb | null>(null);
     const [isLoading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
@@ -41,12 +43,12 @@ export const useBanlistCheck = (banlistId: number): UseBanlistCheckResult => {
 
                 setResult(response);
             } catch (error) {
-                setErrorMessage(convertErrorResponseToString(error));
+                setErrorMessage(convertErrorResponseToString(error, t));
             } finally {
                 setLoading(false);
             }
         },
-        [banlistApi, banlistId]
+        [banlistApi, banlistId, t]
     );
 
     return { result, isLoading, errorMessage, check };

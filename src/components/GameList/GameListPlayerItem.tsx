@@ -6,12 +6,7 @@ import { AppRuntimeSettingsContext } from "../../context";
 import React from "react";
 import WarcraftIIIText from "../WarcraftIIIText";
 import { escapeWC3Tags } from "../../utils/WC3TestUtils";
-
-const realmToText = {
-    "178.218.214.114": "iCCup",
-    connector: "IrInA Connector",
-    "127.0.0.1": "Игрок другой платформы",
-};
+import { getPlayerRealmTitle } from "../../config/PvpGNConfig";
 
 interface GameListPlayerItemProps {
     player: GameListPlayer;
@@ -77,6 +72,7 @@ function GameListPlayerItem({ player }: GameListPlayerItemProps) {
 
     const { language } = useContext(AppRuntimeSettingsContext);
     const lang = language.languageRepository;
+    const realmTitle = getPlayerRealmTitle(player.realm, language.getString);
 
     const openUserChat = () => {
         if (chat.selectUser.selectUser) chat.selectUser.selectUser(escapeWC3Tags(player.name));
@@ -89,7 +85,7 @@ function GameListPlayerItem({ player }: GameListPlayerItemProps) {
                 <List.Item
                     key={player.name}
                     as="a"
-                    title={!realmToText[player.realm] ? player.realm : realmToText[player.realm]}
+                    title={realmTitle}
                     className={`player-name ${getClassColorByPlayer(player)}`}
                 >
                     <WarcraftIIIText ignoreTags={["|n"]}>{player.name}</WarcraftIIIText>

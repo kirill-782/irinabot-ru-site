@@ -1,8 +1,10 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import { Button, Form, Header, Icon, Label, Message, Segment, Table } from "semantic-ui-react";
 import { AppRuntimeSettingsContext } from "../../context";
 import { useBanlistCheck } from "../../hooks/useBanlistCheck";
+import { useGamePlatforms } from "../../hooks/useGamePlatforms";
 import { formatExpire, subjectString } from "../../utils/BanlistUtils";
+import { buildGamePlatformOptions } from "../../utils/GamePlatforms";
 import BanlistActionText from "./BanlistActionText";
 
 interface BanlistCheckTabProps {
@@ -12,12 +14,18 @@ interface BanlistCheckTabProps {
 function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
     const { language } = useContext(AppRuntimeSettingsContext);
     const t = language.getString;
+    const platforms = useGamePlatforms();
 
     const [userId, setUserId] = useState("");
     const [pvpgnRealm, setPvpgnRealm] = useState("");
     const [pvpgnName, setPvpgnName] = useState("");
     const [ip, setIp] = useState("");
     const [hardwareId, setHardwareId] = useState("");
+
+    const realmOptions = useMemo(
+        () => buildGamePlatformOptions(platforms, t, pvpgnRealm),
+        [platforms, t, pvpgnRealm]
+    );
 
     const { result, isLoading, errorMessage, check } = useBanlistCheck(banlistId);
 
@@ -41,10 +49,13 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
                             placeholder="u-8f2a-9001"
                             value={userId}
                         />
-                        <Form.Input
+                        <Form.Dropdown
+                            clearable
                             label="pvpgnRealm"
-                            onChange={(_, data) => setPvpgnRealm(data.value)}
-                            placeholder="EU, RU..."
+                            onChange={(_, data) => setPvpgnRealm(String(data.value ?? ""))}
+                            options={realmOptions}
+                            placeholder={t("gamePlatformPlaceholder")}
+                            selection
                             value={pvpgnRealm}
                         />
                         <Form.Input
@@ -109,7 +120,7 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
                                         return (
                                             <Table.Row key={entry.id}>
                                                 <Table.Cell>
-                                                    <code>{subjectString(entry.subject)}</code>
+                                                    <code>{subjectString(entry.subject, t)}</code>
                                                 </Table.Cell>
                                                 <Table.Cell>
                                                     <BanlistActionText action={entry.action} />
