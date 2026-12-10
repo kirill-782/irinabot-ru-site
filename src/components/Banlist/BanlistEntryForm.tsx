@@ -442,34 +442,32 @@ function BanlistEntryForm(props: BanlistEntryFormProps) {
                         ))}
                     </Form.Group>
 
-                    <Form.Group widths="equal">
-                        <Form.TextArea
-                            label={t("banlistReasonHeader")}
-                            onChange={(_, data) => setReason(String(data.value || ""))}
-                            placeholder={t("banlistEntryFormReasonPlaceholder")}
-                            rows={3}
-                            value={reason}
+                    <Form.TextArea
+                        label={t("banlistReasonHeader")}
+                        onChange={(_, data) => setReason(String(data.value || ""))}
+                        placeholder={t("banlistEntryFormReasonPlaceholder")}
+                        rows={3}
+                        value={reason}
+                    />
+                    {restrictEntryTags ? (
+                        <Form.Dropdown
+                            clearable
+                            label={t("banlistEntryFormTagLabel")}
+                            noResultsMessage={t("banlistEntryFormTagNoTemplateTags")}
+                            onChange={(_, data) => setTag(String(data.value ?? ""))}
+                            options={templateTagOptions}
+                            placeholder={t("banlistEntryFormTagRestrictedPlaceholder")}
+                            selection
+                            value={tag}
                         />
-                        {restrictEntryTags ? (
-                            <Form.Dropdown
-                                clearable
-                                label={t("banlistEntryFormTagLabel")}
-                                noResultsMessage={t("banlistEntryFormTagNoTemplateTags")}
-                                onChange={(_, data) => setTag(String(data.value ?? ""))}
-                                options={templateTagOptions}
-                                placeholder={t("banlistEntryFormTagRestrictedPlaceholder")}
-                                selection
-                                value={tag}
-                            />
-                        ) : (
-                            <Form.Input
-                                label={t("banlistEntryFormTagLabel")}
-                                onChange={(_, data) => setTag(data.value)}
-                                placeholder="cheat, spam..."
-                                value={tag}
-                            />
-                        )}
-                    </Form.Group>
+                    ) : (
+                        <Form.Input
+                            label={t("banlistEntryFormTagLabel")}
+                            onChange={(_, data) => setTag(data.value)}
+                            placeholder="cheat, spam..."
+                            value={tag}
+                        />
+                    )}
                 </Form>
             </Segment>
 
