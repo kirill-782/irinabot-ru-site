@@ -55,3 +55,26 @@
     color: #e6e6e6;
     border: 1px solid #171717;
 }
+
+.ui.primary.buttons .button:not(.basic),
+.ui.primary.button:not(.basic) {
+    background-color: #1f6feb;
+    border-color: #1f6feb;
+    color: #ffffff;
+}
+
+.ui.primary.buttons .button:not(.basic):hover,
+.ui.primary.button:not(.basic):hover {
+    background-color: #2980e8;
+    border-color: #2980e8;
+    color: #ffffff;
+}
+
+.ui.primary.buttons .button:not(.basic):focus,
+.ui.primary.button:not(.basic):focus,
+.ui.primary.buttons .button:not(.basic):active,
+.ui.primary.button:not(.basic):active {
+    background-color: #1a5fc9;
+    border-color: #1a5fc9;
+    color: #ffffff;
+}

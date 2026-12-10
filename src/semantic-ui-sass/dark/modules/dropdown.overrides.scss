@@ -2,7 +2,7 @@
         User Overrides
 *******************************/
 .ui.dropdown .menu {
-    background: $darkest;
+    background: $inputBackground;
 }
 
 .ui.dropdown .menu > .item:hover,
@@ -10,22 +10,13 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
-.ui.selection.active.dropdown {
-    border-color: $borderColor;
-}
-
-.ui.selection.active.dropdown:hover {
-    border-color: $borderColor;
-}
-
+.ui.selection.active.dropdown,
+.ui.selection.active.dropdown:hover,
+.ui.selection.active.dropdown .menu,
 .ui.selection.active.dropdown:hover .menu {
-    border-color: $borderColor;
+    border-color: $focusedFormMutedBorderColor;
 }
 
 .ui.selection.dropdown .menu > .item {
-    border-top: 1px solid #323232;
-}
-
-.ui.selection.active.dropdown .menu {
-    border-color: $borderColor;
+    border-top: 1px solid #2a2a2a;
 }
