@@ -1,0 +1,35 @@
+.banlist-subject-fields {
+    .banlist-subject-fields__label-resolved {
+        margin-left: 0.5rem;
+        font-weight: 400;
+        color: var(--muted-text-color);
+    }
+
+    .ui.search.banlist-user-search {
+        width: 100%;
+
+        > .ui.input {
+            width: 100%;
+
+            > input.prompt {
+                border-radius: 0.28571429rem;
+            }
+        }
+
+        .results {
+            width: 100%;
+            max-height: 18rem;
+            overflow-y: auto;
+        }
+    }
+
+    .banlist-nickname-result {
+        display: grid;
+        gap: 0.1rem;
+
+        .banlist-nickname-result__id {
+            font-size: 0.85em;
+            opacity: 0.6;
+        }
+    }
+}
