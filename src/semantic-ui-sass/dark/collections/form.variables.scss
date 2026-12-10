@@ -2,3 +2,19 @@
     User Variable Overrides
 *******************************/
 $groupedLabelColor: #adadad;
+$selectBackground: $inputBackground;
+$selectBorder: 1px solid rgba(255, 255, 255, 0.16);
+$promptBackground: $formErrorBackground;
+
+$inputAutoFillBackground: mix($blue, $inputBackground, 16%);
+$inputAutoFillBorder: $focusedFormMutedBorderColor;
+$inputAutoFillFocusBackground: $inputAutoFillBackground;
+$inputAutoFillFocusBorder: $focusedFormBorderColor;
+$inputAutoFillErrorBackground: $formErrorBackground;
+$inputAutoFillErrorBorder: $formErrorBorder;
+
+$dropdownErrorHoverBackground: mix($red, $formErrorBackground, 12%);
+$dropdownErrorSelectedBackground: $dropdownErrorHoverBackground;
+$dropdownErrorActiveBackground: mix($red, $formErrorBackground, 18%);
+$dropdownErrorLabelBackground: $dropdownErrorActiveBackground;
+$loaderDimmerColor: rgba($pageBackground, 0.85);

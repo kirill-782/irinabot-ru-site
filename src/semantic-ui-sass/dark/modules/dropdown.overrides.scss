@@ -1,15 +1,6 @@
 /*******************************
         User Overrides
 *******************************/
-.ui.dropdown .menu {
-    background: $inputBackground;
-}
-
-.ui.dropdown .menu > .item:hover,
-.ui.dropdown .menu .selected.item {
-    background: rgba(255, 255, 255, 0.08);
-}
-
 .ui.selection.active.dropdown,
 .ui.selection.active.dropdown:hover,
 .ui.selection.active.dropdown .menu,

@@ -13,6 +13,11 @@ textarea::selection {
   color: #000;
 }*/
 
+html.dark {
+    --error-text-color: #{$errorTextColor};
+    --link-text-color: #{$linkColor};
+}
+
 // Редактор языкового пакета (LanguageManagerPage) — тёмная тема.
 .language-manager {
     // Залипающий первый столбец таблицы перекрывает прокручиваемые ячейки —

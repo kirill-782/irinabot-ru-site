@@ -52,12 +52,12 @@
     }
 
     .iccup {
-        color: #df2121;
+        color: var(--error-text-color);
         cursor: pointer;
     }
 
     .duration {
-        color: #df2121;
+        color: var(--error-text-color);
     }
 }
 

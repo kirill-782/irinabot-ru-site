@@ -121,7 +121,7 @@ function BnetsSection({ bnets, onBnetsChange }: BnetsSectionProps) {
                                                 }
                                             />
                                             {isLegacyRealm && (
-                                                <div style={{ color: "#db2828", fontSize: "0.85em", marginTop: 4 }}>
+                                                <div className="config-field-error">
                                                     <Icon name="warning sign" />
                                                     {t("hostPresetBnetsLegacyRealmWarning", { realm: realmValue })}
                                                 </div>

@@ -1,3 +1,6 @@
 /*******************************
          Site Overrides
 *******************************/
+.ui.indicating.progress:not(.success):not(.error):not(.warning) .bar > .progress {
+    color: $darkest;
+}

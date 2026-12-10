@@ -1,3 +1,7 @@
 /*******************************
     User Variable Overrides
 *******************************/
+$invertedBackgroundColor: rgba($pageBackground, 0.85);
+$blurredInvertedBackgroundColor: rgba($pageBackground, 0.6);
+$simpleInvertedStartBackgroundColor: rgba($pageBackground, 0);
+$simpleInvertedEndBackgroundColor: $invertedBackgroundColor;
