@@ -1,0 +1,42 @@
+.nickname-color-picker__panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 316px;
+    padding: 12px;
+    border: 1px solid rgba(34, 36, 38, 0.15);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.nickname-color-picker__saturation,
+.nickname-color-picker__hue {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    touch-action: none;
+}
+
+.nickname-color-picker__saturation {
+    aspect-ratio: 2;
+}
+
+.nickname-color-picker__hue {
+    height: 14px;
+    margin: 10px 0;
+}
+
+.ui.form .nickname-color-picker__raw.field {
+    margin: 0;
+}
+
+.nickname-color-picker__error {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85em;
+    color: var(--error-text-color, #9f3a38);
+}
+
+html.dark .nickname-color-picker__panel {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: #262626;
+}
