@@ -25,6 +25,7 @@ import {
     durationFromTemplateField,
     getDefaultGraduationLevel,
 } from "../../utils/BanlistUtils";
+import { normalizeGamePlatformCode } from "../../utils/GamePlatforms";
 import BanlistDurationField from "./BanlistDurationField";
 import BanlistSubjectFields from "./BanlistSubjectFields";
 import Markdown from "../Markdown";
@@ -160,14 +161,13 @@ function BanlistEntryForm(props: BanlistEntryFormProps) {
 
     const validateSubject = (): string | null => {
         if (isEdit) {
-            const nextUserId = subject.subjectMode === "userId" ? subject.userId : null;
-            const nextPvpgnRealm = subject.subjectMode === "pvpgn" ? subject.pvpgnRealm : null;
-            const nextPvpgnName = subject.subjectMode === "pvpgn" ? subject.pvpgnName : null;
+            const built = subject.buildSubject();
 
             if (
-                normalizeOptional(nextUserId) !== normalizeOptional(entry?.subject?.matchUserId) ||
-                normalizeOptional(nextPvpgnRealm) !== normalizeOptional(entry?.subject?.matchPvpgnRealm) ||
-                normalizeOptional(nextPvpgnName) !== normalizeOptional(entry?.subject?.matchPvpgnName)
+                normalizeOptional(built.matchUserId) !== normalizeOptional(entry?.subject?.matchUserId) ||
+                normalizeGamePlatformCode(built.matchPvpgnRealm) !==
+                    normalizeGamePlatformCode(entry?.subject?.matchPvpgnRealm) ||
+                normalizeOptional(built.matchPvpgnName) !== normalizeOptional(entry?.subject?.matchPvpgnName)
             ) {
                 return t("banlistEntryFormSubjectImmutable");
             }

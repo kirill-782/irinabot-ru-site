@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { AppRuntimeSettingsContext } from "../../context";
 import { BanlistSubjectOutWeb } from "../../models/rest/Banlist";
 import { subjectString } from "../../utils/BanlistUtils";
+import { isSelfPlatform } from "../../utils/GamePlatforms";
 import UserIdLabel from "../AdminList/UserIdLabel";
 
 interface BanlistSubjectLabelProps {
@@ -28,9 +29,10 @@ function BanlistSubjectLabel({ subject }: BanlistSubjectLabelProps) {
     }
 
     const rawRealm = subject?.matchPvpgnRealm || undefined;
+    const title = isSelfPlatform(rawRealm) ? t("banlistSubjectByNicknameTitle") : rawRealm;
 
     return (
-        <code className="subject" title={rawRealm}>
+        <code className="subject" title={title}>
             {subjectString(subject, t)}
         </code>
     );

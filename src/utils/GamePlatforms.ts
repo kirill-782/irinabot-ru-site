@@ -4,18 +4,26 @@ import { LanguageData } from "../localization/Lang";
 
 // Базовый словарь платформ из таблицы game_platform (fallback, если GET /v1/game-platforms недоступен).
 export const DEFAULT_GAME_PLATFORMS: string[] = [
+    "eurobattle_net",
+    "europebattle_net",
     "iccup",
     "other",
     "rubattle_net",
     "self_platform",
 ];
 
-// Платформы, скрытые из UI-списков выбора (бан-лист, хост-пресеты):
-// self_platform предназначен только для сторонних ботов, публикующих свои игры.
-export const HIDDEN_SELECTOR_GAME_PLATFORMS: readonly string[] = ["self_platform"];
+export const SELF_PLATFORM_CODE = "self_platform";
+
+// Платформы, скрытые из стандартных UI-списков выбора платформ (хост-пресеты, PvPGN-сервер бан-листа):
+// в бан-листе self_platform оформлен отдельным режимом «Бан по нику (коннектор)»,
+// а в хост-пресетах self_platform не должен предлагаться для выбора.
+export const HIDDEN_SELECTOR_GAME_PLATFORMS: readonly string[] = [SELF_PLATFORM_CODE];
 
 export const normalizeGamePlatformCode = (value?: string | null): string =>
     (value ?? "").trim().toLowerCase();
+
+export const isSelfPlatform = (value?: string | null): boolean =>
+    normalizeGamePlatformCode(value) === SELF_PLATFORM_CODE;
 
 export const getSelectableGamePlatforms = (
     platforms: readonly string[] = DEFAULT_GAME_PLATFORMS
@@ -57,6 +65,10 @@ export const getGamePlatformLabel = (
             return "iCCup";
         case "rubattle_net":
             return "RuBattle.Net";
+        case "europebattle_net":
+            return "Europebattle.net";
+        case "eurobattle_net":
+            return "EuroBattle.Net";
         case "self_platform":
             return t ? t("gamePlatformSelfPlatform") : LanguageData.gamePlatformSelfPlatform;
         case "other":

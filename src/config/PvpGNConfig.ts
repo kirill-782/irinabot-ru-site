@@ -21,7 +21,10 @@ export const realmToCategory: Record<string, string> = {
     "Rubattle.net": "rubattlenet",
     "rubattle.net": "rubattlenet",
     rubattle_net: "rubattlenet",
+    "w3.europebattle.net": "europebattlenet",
+    europebattle_net: "europebattlenet",
     "server.eurobattle.net": "eurobattlenet",
+    eurobattle_net: "eurobattlenet",
 };
 
 export const realmCategoryToRealmName: Record<string, string> = {
@@ -30,6 +33,7 @@ export const realmCategoryToRealmName: Record<string, string> = {
     self_platform: LanguageData.gamePlatformSelfPlatform,
     ozbnet: "OZBnet",
     rubattlenet: "RuBattle.Net",
+    europebattlenet: "Europebattle.net",
     eurobattlenet: "EuroBattle.Net",
 };
 
@@ -85,6 +89,7 @@ const platformOrder = [
     "iccup",
     "ozbnet",
     "rubattlenet",
+    "europebattlenet",
     "eurobattlenet",
 ];
 

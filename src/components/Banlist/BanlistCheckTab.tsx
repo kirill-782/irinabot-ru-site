@@ -19,17 +19,7 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
 
     const { result, isLoading, errorMessage, check } = useBanlistCheck(banlistId);
 
-    const handleCheck = () => {
-        const built = subject.buildSubject();
-
-        return check({
-            userId: built.matchUserId || "",
-            pvpgnRealm: built.matchPvpgnRealm || "",
-            pvpgnName: built.matchPvpgnName || "",
-            ip: built.matchIpCidr || "",
-            hardwareId: built.matchHardwareId || "",
-        });
-    };
+    const handleCheck = () => check(subject.buildCheckForm());
 
     const restrictions = result?.restrictions || [];
 
@@ -45,6 +35,7 @@ function BanlistCheckTab({ banlistId }: BanlistCheckTabProps) {
                         clearableRealm
                         ipLabel="IP"
                         ipPlaceholder="10.0.0.5"
+                        showConnectorNicknameField
                         subject={subject}
                     />
                 </Form>

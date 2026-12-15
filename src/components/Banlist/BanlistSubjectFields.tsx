@@ -14,13 +14,18 @@ import "./BanlistSubjectFields.scss";
 
 interface BanlistSubjectFieldsProps {
     subject: UseBanlistSubjectResult;
-    // в режиме редактирования сам субъект (userId/pvpgn) менять нельзя; IP/HWID
+    // в режиме редактирования сам субъект (userId/ник/pvpgn) менять нельзя; IP/HWID
     // остаются доступными — они правятся отдельным патчем субъекта
     disabled?: boolean;
     ipLabel?: string;
     ipPlaceholder?: string;
     clearableRealm?: boolean;
+    // в режиме проверки (/check) в ветке «По аккаунту (коннектор)» показываем
+    // опциональное поле ника (self_platform), чтобы проверять оба критерия сразу
+    showConnectorNicknameField?: boolean;
 }
+
+let nextRadioGroupId = 0;
 
 // результат для semantic Search; title — техническое поле (ключ/значение), отображение через resultRenderer
 interface NicknameResultData extends UserNicknameSearchOutWeb {
@@ -48,9 +53,11 @@ const renderNicknameResult = (result: SearchResultProps) => {
     );
 };
 
-// Поля субъекта банлиста: по умолчанию поиск/ввод userId; при включённом флаге PvPGN —
-// текстовый ввод pvpgnName + выбор pvpgnRealm из словаря платформ. Ниже — опциональные IP/HWID.
-// Рендерится внутри <Form>. Состояние держит useBanlistSubject.
+// Поля субъекта банлиста:
+// - по умолчанию поиск/ввод аккаунта коннектора (userId);
+// - «По нику (коннектор)» — бан по нику (под капотом matchPvpgnRealm = "self_platform");
+// - «По PvPGN (ник и сервер)» — текстовый ввод pvpgnName + выбор pvpgnRealm из словаря платформ.
+// Ниже — опциональные IP/HWID. Рендерится внутри <Form>. Состояние держит useBanlistSubject.
 function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
     const {
         subject,
@@ -58,13 +65,17 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
         ipLabel = "IP (CIDR)",
         ipPlaceholder = "10.0.0.0/24",
         clearableRealm = false,
+        showConnectorNicknameField = false,
     } = props;
 
     const { language } = useContext(AppRuntimeSettingsContext);
     const { userNicknameApi } = useContext(RestContext);
     const t = language.getString;
     const platforms = useGamePlatforms();
+    const [radioGroupName] = useState(() => `banlistSubjectMode-${++nextRadioGroupId}`);
 
+    const isUserId = subject.subjectMode === "userId";
+    const isNickname = subject.subjectMode === "nickname";
     const isPvpgn = subject.subjectMode === "pvpgn";
 
     const realmOptions = useMemo(
@@ -87,13 +98,13 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
     const debouncedUserId = useDebounce(subject.userId, 350);
 
     const trimmedUserId = subject.userId.trim();
-    const numericUserId = !isPvpgn && isNumericUserId(trimmedUserId) ? trimmedUserId : null;
+    const numericUserId = isUserId && isNumericUserId(trimmedUserId) ? trimmedUserId : null;
 
     useResolveConnectorIds(useMemo(() => [numericUserId], [numericUserId]));
 
     // поиск ника по префиксу в режиме userId; числовой/пустой ввод или disabled не ищут
     useEffect(() => {
-        if (disabled || isPvpgn) {
+        if (disabled || !isUserId) {
             setResults([]);
             setIsSearching(false);
             return;
@@ -128,10 +139,10 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
         return () => {
             controller.abort();
         };
-    }, [debouncedUserId, disabled, isPvpgn, userNicknameApi]);
+    }, [debouncedUserId, disabled, isUserId, userNicknameApi]);
 
     const isNicknameQuery =
-        !disabled && !isPvpgn && trimmedUserId.length > 0 && !isNumericUserId(trimmedUserId);
+        !disabled && isUserId && trimmedUserId.length > 0 && !isNumericUserId(trimmedUserId);
     // ввод изменился, но debounce ещё не «догнал» — показываем загрузку, а не «не найдено»
     const pendingSearch = isNicknameQuery && trimmedUserId !== debouncedUserId.trim();
     const searchLoading = isSearching || pendingSearch;
@@ -149,23 +160,78 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
             ? selectedHint.name
             : null;
 
+    const connectorAccountField = (
+        <Form.Field disabled={disabled}>
+            <label htmlFor={`${radioGroupName}-userId-input`}>
+                {t("banlistEntryFormNicknameLabel")}
+                {numericUserId && (
+                    <span className="banlist-subject-fields__label-resolved">
+                        {resolvedName ? (
+                            <WarcraftIIIText ignoreTags={["|n"]}>{resolvedName}</WarcraftIIIText>
+                        ) : (
+                            <UserIdLabel userId={numericUserId} />
+                        )}
+                    </span>
+                )}
+            </label>
+            <Search
+                className="banlist-user-search"
+                input={{ fluid: true, disabled, id: `${radioGroupName}-userId-input` }}
+                loading={searchLoading}
+                minCharacters={1}
+                noResultsMessage={t("banlistEntryFormUserIdNoResults")}
+                onResultSelect={(_, data) =>
+                    handleUserSelect(data.result as NicknameResultData)
+                }
+                onSearchChange={(_, data) => {
+                    setSelectedHint(null);
+                    subject.setUserId(data.value || "");
+                }}
+                resultRenderer={renderNicknameResult}
+                results={results}
+                showNoResults={isNicknameQuery && !searchLoading}
+                value={subject.userId}
+            />
+        </Form.Field>
+    );
+
     return (
         <div className="banlist-subject-fields">
-            <Form.Field>
-                <Form.Checkbox
+            <Form.Group className="banlist-subject-fields__mode" inline>
+                <Form.Radio
+                    checked={isUserId}
+                    disabled={disabled}
+                    id={`${radioGroupName}-userId`}
+                    label={t("banlistEntryFormByConnectorAccount")}
+                    name={radioGroupName}
+                    onChange={() => subject.setSubjectMode("userId")}
+                    value="userId"
+                />
+                <Form.Radio
+                    checked={isNickname}
+                    disabled={disabled}
+                    id={`${radioGroupName}-nickname`}
+                    label={t("banlistEntryFormByNickname")}
+                    name={radioGroupName}
+                    onChange={() => subject.setSubjectMode("nickname")}
+                    value="nickname"
+                />
+                <Form.Radio
                     checked={isPvpgn}
                     disabled={disabled}
+                    id={`${radioGroupName}-pvpgn`}
                     label={t("banlistEntryFormByPvpgn")}
-                    onChange={(_, data) =>
-                        subject.setSubjectMode(data.checked ? "pvpgn" : "userId")
-                    }
+                    name={radioGroupName}
+                    onChange={() => subject.setSubjectMode("pvpgn")}
+                    value="pvpgn"
                 />
-            </Form.Field>
+            </Form.Group>
 
             {isPvpgn ? (
                 <Form.Group widths="equal">
                     <Form.Input
                         disabled={disabled}
+                        id={`${radioGroupName}-pvpgn-name`}
                         label={t("banlistEntryFormNicknameLabel")}
                         onChange={(_, data) => subject.setPvpgnName(data.value)}
                         value={subject.pvpgnName}
@@ -182,41 +248,33 @@ function BanlistSubjectFields(props: BanlistSubjectFieldsProps) {
                         value={subject.pvpgnRealm}
                     />
                 </Form.Group>
-            ) : (
-                <Form.Field disabled={disabled}>
-                    <label>
-                        {t("banlistEntryFormNicknameLabel")}
-                        {numericUserId && (
-                            <span className="banlist-subject-fields__label-resolved">
-                                {resolvedName ? (
-                                    <WarcraftIIIText ignoreTags={["|n"]}>
-                                        {resolvedName}
-                                    </WarcraftIIIText>
-                                ) : (
-                                    <UserIdLabel userId={numericUserId} />
-                                )}
-                            </span>
-                        )}
-                    </label>
-                    <Search
-                        className="banlist-user-search"
-                        input={{ fluid: true, disabled }}
-                        loading={searchLoading}
-                        minCharacters={1}
-                        noResultsMessage={t("banlistEntryFormUserIdNoResults")}
-                        onResultSelect={(_, data) =>
-                            handleUserSelect(data.result as NicknameResultData)
-                        }
-                        onSearchChange={(_, data) => {
-                            setSelectedHint(null);
-                            subject.setUserId(data.value || "");
-                        }}
-                        resultRenderer={renderNicknameResult}
-                        results={results}
-                        showNoResults={isNicknameQuery && !searchLoading}
-                        value={subject.userId}
+            ) : isNickname ? (
+                <>
+                    <Form.Input
+                        disabled={disabled}
+                        id={`${radioGroupName}-nickname-input`}
+                        label={t("banlistEntryFormNicknameLabel")}
+                        onChange={(_, data) => subject.setPvpgnName(data.value)}
+                        value={subject.pvpgnName}
                     />
-                </Form.Field>
+                    <div className="banlist-subject-fields__hint">
+                        {t("banlistEntryFormByNicknameHint")}
+                    </div>
+                </>
+            ) : showConnectorNicknameField ? (
+                <Form.Group widths="equal">
+                    {connectorAccountField}
+                    <Form.Input
+                        disabled={disabled}
+                        id={`${radioGroupName}-connector-nickname`}
+                        label={t("banlistCheckConnectorNicknameLabel")}
+                        onChange={(_, data) => subject.setPvpgnName(data.value)}
+                        placeholder={t("banlistCheckConnectorNicknamePlaceholder")}
+                        value={subject.pvpgnName}
+                    />
+                </Form.Group>
+            ) : (
+                connectorAccountField
             )}
 
             <Divider horizontal>{t("banlistEntryFormAdditional")}</Divider>

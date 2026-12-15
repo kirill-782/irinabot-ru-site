@@ -1,5 +1,5 @@
 import { GetLanguageStaring } from "../hooks/useLanguage";
-import { LanguageRepositoryKeys } from "../localization/Lang";
+import { LanguageData, LanguageRepositoryKeys } from "../localization/Lang";
 import {
     BanlistAction,
     BanlistEntryOutWeb,
@@ -7,7 +7,7 @@ import {
     BanlistSubjectOutWeb,
     BanlistViolationTemplateOutWeb,
 } from "../models/rest/Banlist";
-import { getGamePlatformLabel } from "./GamePlatforms";
+import { getGamePlatformLabel, isSelfPlatform } from "./GamePlatforms";
 
 const BANLIST_ACTION_LONG_LABEL_KEY: Record<BanlistAction, LanguageRepositoryKeys> = {
     NONE: "banlistActionNone",
@@ -226,13 +226,37 @@ export function getActivationInfo(entry: BanlistEntryOutWeb): BanlistActivationI
     return { status: "pending", deferredSeconds, triggeredAt: null };
 }
 
+const localizeWithFallback = (
+    key: LanguageRepositoryKeys,
+    t?: GetLanguageStaring,
+    options?: Record<string, string | number | boolean | null | undefined>
+): string => {
+    if (t) return t(key, options);
+
+    let result: string = LanguageData[key];
+    if (options && result) {
+        Object.entries(options).forEach(([paramKey, paramValue]) => {
+            result = result.replaceAll(`{${paramKey}}`, String(paramValue ?? ""));
+        });
+    }
+
+    return result;
+};
+
+export function isBanByNicknameSubject(subject?: BanlistSubjectOutWeb | null): boolean {
+    return !subject?.matchUserId && isSelfPlatform(subject?.matchPvpgnRealm);
+}
+
 export function subjectString(subject?: BanlistSubjectOutWeb | null, t?: GetLanguageStaring): string {
     if (!subject) return "—";
 
     if (subject.matchUserId) return `userId: ${subject.matchUserId}`;
     if (subject.matchPvpgnRealm || subject.matchPvpgnName) {
-        const realm = subject.matchPvpgnRealm ? getGamePlatformLabel(subject.matchPvpgnRealm, t) : "?";
         const name = subject.matchPvpgnName || "?";
+        if (isSelfPlatform(subject.matchPvpgnRealm)) {
+            return localizeWithFallback("banlistSubjectByNickname", t, { name });
+        }
+        const realm = subject.matchPvpgnRealm ? getGamePlatformLabel(subject.matchPvpgnRealm, t) : "?";
         return `${realm} / ${name}`;
     }
     if (subject.matchIpCidr) return `ip: ${subject.matchIpCidr}`;

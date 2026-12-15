@@ -129,7 +129,7 @@ function BanlistEntriesTab(props: BanlistEntriesTabProps) {
         if (entryId === undefined) return;
 
         void deleteAction.run(entryId, () => banlistApi.deleteEntry(banlistId, entryId), {
-            confirm: t("banlistEntryDeleteConfirm", { subject: subjectString(entry.subject) }),
+            confirm: t("banlistEntryDeleteConfirm", { subject: subjectString(entry.subject, t) }),
             success: t("banlistEntryDeletedToast"),
             error: t("banlistEntryDeleteFailedToast"),
             onSuccess: onReload,

@@ -1,4 +1,16 @@
 .banlist-subject-fields {
+    .banlist-subject-fields__mode {
+        flex-wrap: wrap;
+        row-gap: 0.4rem;
+    }
+
+    .banlist-subject-fields__hint {
+        margin-top: -0.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.85em;
+        color: var(--muted-text-color);
+    }
+
     .banlist-subject-fields__label-resolved {
         margin-left: 0.5rem;
         font-weight: 400;

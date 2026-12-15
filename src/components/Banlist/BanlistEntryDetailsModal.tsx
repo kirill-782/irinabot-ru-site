@@ -13,7 +13,7 @@ import {
     getActivationInfo,
     subjectString,
 } from "../../utils/BanlistUtils";
-import { getGamePlatformLabel } from "../../utils/GamePlatforms";
+import { getGamePlatformLabel, isSelfPlatform } from "../../utils/GamePlatforms";
 import { GetLanguageStaring } from "../../hooks/useLanguage";
 import UserIdLabel from "../AdminList/UserIdLabel";
 import BanlistActionText from "./BanlistActionText";
@@ -119,6 +119,7 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
 
     const subject = entry?.subject;
     const pvpgnRealmCode = subject?.matchPvpgnRealm || "";
+    const isByNickname = isSelfPlatform(pvpgnRealmCode);
     const pvpgnRealmLabel = pvpgnRealmCode ? getGamePlatformLabel(pvpgnRealmCode, t) : "?";
     const showRawPvpgnRealm = Boolean(pvpgnRealmCode) && pvpgnRealmLabel !== pvpgnRealmCode;
 
@@ -170,15 +171,24 @@ function BanlistEntryDetailsModal(props: BanlistEntryDetailsModalProps) {
                                 </DetailRow>
                             )}
 
-                            {(subject?.matchPvpgnRealm || subject?.matchPvpgnName) && (
-                                <DetailRow label="PvPGN">
-                                    {pvpgnRealmLabel}
-                                    {showRawPvpgnRealm && (
-                                        <span style={MUTED_STYLE}> ({pvpgnRealmCode})</span>
-                                    )}
-                                    {" / "}
-                                    {subject?.matchPvpgnName || "?"}
+                            {isByNickname ? (
+                                <DetailRow label={t("banlistEntryDetailsByNicknameLabel")}>
+                                    {subject?.matchPvpgnName || "?"}{" "}
+                                    <span style={MUTED_STYLE}>
+                                        ({t("banlistEntryDetailsByNicknameHint")})
+                                    </span>
                                 </DetailRow>
+                            ) : (
+                                (subject?.matchPvpgnRealm || subject?.matchPvpgnName) && (
+                                    <DetailRow label="PvPGN">
+                                        {pvpgnRealmLabel}
+                                        {showRawPvpgnRealm && (
+                                            <span style={MUTED_STYLE}> ({pvpgnRealmCode})</span>
+                                        )}
+                                        {" / "}
+                                        {subject?.matchPvpgnName || "?"}
+                                    </DetailRow>
+                                )
                             )}
 
                             {subject?.matchIpCidr && (
