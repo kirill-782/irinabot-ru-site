@@ -234,6 +234,13 @@ export const LanguageData = {
     franchiseEditBlockUnbindError: "Не удалось отвязать карту от франшизы",
     franchiseEditBlockLeadSuccess: "Карта назначена ведущей картой франшизы",
     franchiseEditBlockLeadError: "Не удалось назначить карту ведущей",
+    franchiseEditBlockCreateButton: "Создать франшизу",
+    franchiseEditBlockCreateModalHeader: "Новая франшиза",
+    franchiseEditBlockCreateSelfDescription: "Будет создана новая франшиза, владельцем которой станете вы.",
+    franchiseEditBlockCreateOwnerLabel: "Владелец (необязательно)",
+    franchiseEditBlockCreateOwnerPlaceholder: "Оставьте пустым для создания от своего имени",
+    franchiseEditBlockCreateSuccess: "Франшиза создана",
+    franchiseEditBlockCreateError: "Не удалось создать франшизу",
 
     mapCardShowAllText: "Показать весь текст",
 

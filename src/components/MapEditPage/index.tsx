@@ -37,6 +37,11 @@ function MapEditPage({ updateMap }: MapEditPageProps) {
 
     const externalMapDescriptionAccess = "MAP_VERIFY";
 
+    const canViewFranchiseBlock =
+        apiToken.hasAuthority("MAP_VERIFY") ||
+        apiToken.hasAuthority("FRANCHISE_CREATE") ||
+        apiToken.hasAuthority("FRANCHISE_EDIT");
+
     const [mapDescriptionLoading, setMapDescriptionLoading] = useState(false);
 
     const updateMapDescription = (description: string | null) => {
@@ -89,9 +94,7 @@ function MapEditPage({ updateMap }: MapEditPageProps) {
                     )}
                 </Grid.Row>
             </AccessControl>
-            <AccessControl requeredAuthority="MAP_VERIFY">
-                <FranchiseEditBlock flags={flags} onFranchiseChange={updateMap} />
-            </AccessControl>
+            {canViewFranchiseBlock && <FranchiseEditBlock flags={flags} onFranchiseChange={updateMap} />}
             <AccessControl requeredAuthority="MAP_VERIFY">
                 <Grid.Row stretched>
                     <Header>{lang.mapEditPageExtraDescriptionLabel}</Header>

@@ -7,7 +7,7 @@ import { SearchFilters, SearchOrder } from "../models/rest/SearchFilters";
 import { ParseMap } from "../models/rest/ParseMap";
 import { ConfigInfo } from "../models/rest/ConfigInfo";
 import { Config } from "../models/rest/Config";
-import { Franchise } from "../models/rest/Franchise";
+import { CreateFranchiseRequest, Franchise } from "../models/rest/Franchise";
 
 export interface PageOptions {
     count?: number;
@@ -413,6 +413,28 @@ export class MapService {
         request = this.appendOptions(request, options);
 
         const response = await Axios.request<Franchise[]>(request);
+
+        return response.data;
+    };
+
+    public createFranchise = async (payload?: CreateFranchiseRequest, options?: RequestOptions) => {
+        const trimmedOwner = payload?.owner?.trim();
+        const body: CreateFranchiseRequest = trimmedOwner ? { owner: trimmedOwner } : {};
+
+        let request: AxiosRequestConfig<string> = {
+            ...this.defaultConfig,
+            url: "/v1/franchises",
+            method: "POST",
+            headers: {
+                ...this.defaultConfig.headers,
+                "content-type": "application/json",
+            },
+            data: JSON.stringify(body),
+        };
+
+        request = this.appendOptions(request, options);
+
+        const response = await Axios.request<Franchise>(request);
 
         return response.data;
     };

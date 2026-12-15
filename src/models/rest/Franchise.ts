@@ -7,3 +7,7 @@ export type Franchise = {
     owner?: string;
     leadMapId?: number | null;
 };
+
+export type CreateFranchiseRequest = {
+    owner?: string | null;
+};
