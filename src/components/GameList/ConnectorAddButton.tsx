@@ -6,6 +6,7 @@ import { AuthContext } from "../../context";
 import { GameListGame } from "../../models/websocket/ServerGameList";
 import { ClientRequestUDPGameConverter } from "../../models/websocket/ClientRequestUDPGame";
 import { restGameToAddGameParams, sendGameToConnector } from "../../utils/ConnectorGameAdd";
+import { EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE } from "../../utils/ApiUtils";
 
 declare function ym(id: number, type: string, event: string): void;
 
@@ -38,6 +39,18 @@ function ConnectorAddButton({ game }: ConnectorAddButtonProps) {
             })
             .catch((e) => {
                 console.error(e);
+
+                if (e?.response?.data?.type === EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE) {
+                    setPasswordModalOpen(false);
+                    toast({
+                        title: lang.connectorAddButtonRestErrorExternalConnectorRequiredTitle,
+                        description: lang.connectorAddButtonRestErrorExternalConnectorRequired,
+                        icon: "warning sign",
+                        color: "orange",
+                        time: 15000,
+                    });
+                    return;
+                }
 
                 const status = e?.response?.status;
                 let description: string = lang.connectorAddButtonRestErrorUnknown;

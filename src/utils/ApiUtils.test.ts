@@ -1,4 +1,4 @@
-import { convertErrorResponseToString } from "./ApiUtils";
+import { convertErrorResponseToString, EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE } from "./ApiUtils";
 
 describe("convertErrorResponseToString", () => {
     test("formats RFC 7807 unknown-pvpgn-realm error with realm param", () => {
@@ -52,6 +52,30 @@ describe("convertErrorResponseToString", () => {
         expect(convertErrorResponseToString(emptyRealm)).toBe(
             "Не указан код платформы в аккаунтах Battle.net. Выберите платформу из списка."
         );
+    });
+
+    test("formats RFC 7807 external-game-connector-required error", () => {
+        const error = {
+            response: {
+                status: 403,
+                data: {
+                    type: EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE,
+                    title: "OBT connector required",
+                    status: 403,
+                    detail: "External games require VIP or OBT connector",
+                    instance: "/v1/games/42",
+                    service: "hostbot",
+                    module: "game",
+                    error: "external-game-connector-required",
+                },
+            },
+        };
+
+        expect(convertErrorResponseToString(error)).toBe("Для игры в это лобби нужно скачать ОБТ коннектор");
+
+        const customT = jest.fn(() => "OBT connector is required to join this lobby");
+        expect(convertErrorResponseToString(error, customT)).toBe("OBT connector is required to join this lobby");
+        expect(customT).toHaveBeenCalledWith("connectorAddButtonRestErrorExternalConnectorRequired", undefined);
     });
 
     test("falls back to detail/title for generic RFC 7807 ProblemDetail", () => {

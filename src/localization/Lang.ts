@@ -115,6 +115,8 @@ export const LanguageData = {
     connectorAddButtonRestErrorTitle: "Не удалось добавить игру",
     connectorAddButtonRestErrorNotFound: "Игра уже закрыта",
     connectorAddButtonRestErrorForbidden: "Неверный пароль или нет доступа к игре",
+    connectorAddButtonRestErrorExternalConnectorRequiredTitle: "Требуется ОБТ коннектор",
+    connectorAddButtonRestErrorExternalConnectorRequired: "Для игры в это лобби нужно скачать ОБТ коннектор",
     connectorAddButtonRestErrorUnknown: "Не удалось получить данные игры. Попробуйте ещё раз",
 
     sendSignalButtonSend: "Отправить сигнал",

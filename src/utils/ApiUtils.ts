@@ -12,6 +12,8 @@ export interface ProblemDetailPayload {
 
 const URN_BANLIST_UNKNOWN_PVPGN_REALM = "urn:irinabot:error:hostbot:banlist:unknown-pvpgn-realm";
 const URN_PRESET_UNKNOWN_REALM_TAG = "urn:irinabot:error:hostbot:preset:unknown-realm-tag";
+export const EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE =
+    "urn:irinabot:error:hostbot:game:external-game-connector-required";
 
 const formatMessage = (
     key: LanguageRepositoryKeys,
@@ -53,6 +55,10 @@ const formatKnownProblemDetail = (
         return realm
             ? formatMessage("apiErrorUnknownRealmTag", { realm }, t)
             : formatMessage("apiErrorUnknownRealmTagEmpty", undefined, t);
+    }
+
+    if (data.type === EXTERNAL_GAME_CONNECTOR_REQUIRED_ERROR_TYPE) {
+        return formatMessage("connectorAddButtonRestErrorExternalConnectorRequired", undefined, t);
     }
 
     return null;
