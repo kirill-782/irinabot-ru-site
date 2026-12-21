@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context";
 import { WikiDto } from "../models/rest/Wiki";
 
-// Права на действия в wiki по матрице ACCESS.md. Считаются на клиенте из claim'ов JWT
+// Права на действия в wiki по матрице kb:Документация/wiki-api/API/ACCESS. Считаются на клиенте из claim'ов JWT
 // (authorities + sub) и метаданных конкретной wiki (owner). Это лишь для видимости UI —
 // итоговое решение всё равно за бэкендом (@PreAuthorize), кнопки прячем «оптимистично».
 //
