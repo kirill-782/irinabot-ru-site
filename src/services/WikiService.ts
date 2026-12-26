@@ -29,6 +29,7 @@ import {
     WikiTokenSecretDto,
 } from "../models/rest/Wiki";
 import { RequestOptions } from "./MapService";
+import { normalizeBannerList, normalizeLangMap } from "../utils/WikiResponseUtils";
 
 // Обёртка над кастомными контроллерами Wiki API (/v1/* из openapi.yaml v0.2.0).
 // Токен и базовый URL приходят через defaultConfig (см. WikiApiConfig).
@@ -596,7 +597,7 @@ export class WikiService {
 
     // ---------- i18n (словарь сайта) ----------
 
-    public getLang = async (locale: string, options?: RequestOptions) => {
+    public getLang = async (locale: string, options?: RequestOptions): Promise<WikiLangMap> => {
         let request: AxiosRequestConfig = {
             ...this.defaultConfig,
             url: "/v1/lang",
@@ -606,9 +607,13 @@ export class WikiService {
 
         request = this.appendOptions(request, options);
 
-        const response = await Axios.request<WikiLangMap>(request);
+        try {
+            const response = await Axios.request<WikiLangMap>(request);
 
-        return response.data;
+            return normalizeLangMap(response.data);
+        } catch {
+            return {};
+        }
     };
 
     // Частичное обновление словаря локали (требует WIKI_LANG_ADMIN).
@@ -640,7 +645,11 @@ export class WikiService {
 
     // Публичная выдача для места показа: только активные баннеры, отобранные сервером
     // (enabled + окно startsAt/expiresAt + ротация по weight).
-    public getBanners = async (placement?: BannerPlacement, options?: RequestOptions) => {
+    // Fail-safe: при ошибке запроса или неожиданном формате ответа возвращает [].
+    public getBanners = async (
+        placement?: BannerPlacement,
+        options?: RequestOptions
+    ): Promise<BannerDto[]> => {
         let request: AxiosRequestConfig = {
             ...this.defaultConfig,
             url: "/v1/banners",
@@ -650,9 +659,13 @@ export class WikiService {
 
         request = this.appendOptions(request, options);
 
-        const response = await Axios.request<BannerDto[]>(request);
+        try {
+            const response = await Axios.request<BannerDto[]>(request);
 
-        return response.data;
+            return normalizeBannerList<BannerDto>(response.data);
+        } catch {
+            return [];
+        }
     };
 
     // Полный список баннеров для админки (включая выключенные и просроченные).
