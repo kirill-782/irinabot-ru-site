@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AuthContext, RestContext } from "../context";
 import { BannerDto, BannerPlacement } from "../models/rest/Banner";
 import { AccessMaskBit } from "../components/Modal/AccessMaskModal";
+import { normalizeBannerList } from "../utils/WikiResponseUtils";
 
 interface UseBannersResult {
     banners: BannerDto[];
@@ -34,7 +35,7 @@ export const useBanners = (placement: BannerPlacement): UseBannersResult => {
 
                 if (signal?.aborted) return;
 
-                setBanners(response);
+                setBanners(normalizeBannerList<BannerDto>(response));
             } catch (error) {
                 if (signal?.aborted) return;
 
@@ -59,9 +60,11 @@ export const useBanners = (placement: BannerPlacement): UseBannersResult => {
     const hasVip = accessMask.hasAccess(AccessMaskBit.VIP_COMMANDS);
 
     const visibleBanners = useMemo(() => {
-        if (!hasVip) return banners;
+        const safeBanners = normalizeBannerList<BannerDto>(banners);
 
-        return banners.filter((banner) => banner.priority);
+        if (!hasVip) return safeBanners;
+
+        return safeBanners.filter((banner) => banner.priority);
     }, [banners, hasVip]);
 
     return { banners: visibleBanners, isLoading, reload };

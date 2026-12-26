@@ -3,6 +3,7 @@ import TimeAgoRuLocale from "javascript-time-ago/locale/ru.json";
 
 import { useCallback, useState } from "react";
 import { importLocales } from "../utils/LocaleUtils";
+import { normalizeLangMap } from "../utils/WikiResponseUtils";
 import { LanguageRepositoryKeys, LanguageRepository, LanguageData } from "../localization/Lang";
 
 TimeAgo.addDefaultLocale(TimeAgoRuLocale);
@@ -49,7 +50,7 @@ export const useLanguage = (): UseLanguageResult => {
                 return { ...data };
             }
 
-            return { ...data, [language]: { ...LanguageData, ...updateData } };
+            return { ...data, [language]: { ...LanguageData, ...normalizeLangMap(updateData) } };
         });
     };
 

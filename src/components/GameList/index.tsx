@@ -40,7 +40,7 @@ function GameList({ gameList, selectedGame, setSelectedGame }: GameListProps) {
 
     // Копия на каждый рендер: баннер вставляется в список не более одного раза
     // (при отрисовке строки его вырезают из остатка через splice).
-    const remaingAdsRow = [...banners];
+    const remaingAdsRow = Array.isArray(banners) ? [...banners] : [];
 
     return (
         <Table selectable>

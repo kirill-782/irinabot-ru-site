@@ -13,12 +13,13 @@ interface BannerPlacementBlockProps {
 // Если баннеров нет — не рендерит ничего, чтобы не занимать место отступами.
 function BannerPlacementBlock({ placement, className, style }: BannerPlacementBlockProps) {
     const { banners } = useBanners(placement);
+    const safeBanners = Array.isArray(banners) ? banners : [];
 
-    if (banners.length === 0) return null;
+    if (safeBanners.length === 0) return null;
 
     return (
         <div className={className} style={style}>
-            {banners.map((banner) => (
+            {safeBanners.map((banner) => (
                 <BannerView key={banner.id} banner={banner} />
             ))}
         </div>
