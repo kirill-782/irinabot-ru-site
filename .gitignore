@@ -25,3 +25,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 /.idea/
+
+# UI reference screenshots (contain personal data)
+/irinabot-ui-reference/
